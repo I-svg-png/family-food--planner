@@ -55,14 +55,12 @@
       '🍚 Additional Foods'
     ];
 
-    // Helper: (id, name, catIdx, serving, cal, protein, carbs, fat, fibre, sugar, isVeg, isQuick)
     const F = (id, name, ci, serving, calories, protein, carbs, fat, fibre, sugar, v = 1, q = 0) => ({
       id, name, category: CATEGORIES[ci], serving, calories, protein, carbs, fat, fibre, sugar, isVeg: !!v, isQuick: !!q
     });
 
     // 75 Everyday Dishes (Approximate Homemade Values)
     const DEFAULT_FOODS = [
-      // Indian Vegetables & Curries (23)
       F('f1','Aloo Matar',0,'1 katori (150g)',165,4.5,22,6.5,4,4,1,0),
       F('f2','Bhindi',0,'1 katori (120g)',120,2.8,11,7.5,4.2,2.5,1,1),
       F('f3','Aloo Beans',0,'1 katori (150g)',145,3.5,19,6,4.5,2.8,1,0),
@@ -86,7 +84,6 @@
       F('f51','Karela Sabji',0,'1 katori (120g)',115,3,11,6.5,4,2.2,1,0),
       F('f52','Sambar',0,'1 katori (160g)',115,5,16,3.5,4.2,2.5,1,0),
       F('f53','Soya Chaap Curry',0,'1 katori (160g)',235,14.5,18,11.5,3.5,3.2,1,0),
-      // Paneer Dishes (7)
       F('f16','Palak Paneer',1,'1 katori (160g)',265,14,10,19,3.2,2.5,1,0),
       F('f17','Paneer Kadhai',1,'1 katori (160g)',295,14.5,12,21,2.5,4,1,0),
       F('f18','Paneer Tikka',1,'5 pieces (150g)',280,18,9,19,1.5,2.5,1,1),
@@ -94,14 +91,12 @@
       F('f55','Paneer Butter Masala',1,'1 katori (160g)',320,14,14,23,1.8,5.5,1,0),
       F('f56','Shahi Paneer',1,'1 katori (160g)',300,13.5,13,21.5,1.5,5,1,0),
       F('f57','Paneer Bhurji',1,'1 katori (150g)',275,16.5,8,19.5,1.8,2.8,1,1),
-      // Egg Dishes (6)
       F('f19','Egg Curry',2,'2 eggs w/ gravy',270,14,9,19.5,1.8,3.2,0,0),
       F('f20','Egg Tomato',2,'2 eggs (180g)',235,13.5,8,16.5,1.6,3.8,0,1),
       F('f21','Egg Bhurji',2,'2 eggs (150g)',220,13.5,5,16,1.2,2,0,1),
       F('f58','Masala Omelette',2,'2 eggs (130g)',190,13,4,13.5,1,1.5,0,1),
       F('f59','Boiled Eggs',2,'2 whole eggs (100g)',155,12.6,1.1,10.6,0,0.6,0,1),
       F('f60','Egg Fried Rice',2,'1 bowl (220g)',360,13.5,48,12.5,2.2,1.8,0,1),
-      // Rotis & Parathas (9)
       F('f22','Methi Paratha',3,'1 medium paratha',185,4.5,26,7,4,0.8,1,1),
       F('f23','Aloo Paratha',3,'1 medium paratha',260,5.5,38,9.5,3.8,1.2,1,0),
       F('f24','Plain Roti',3,'1 medium roti',105,3.5,20,1.2,3.2,0.4,1,1),
@@ -111,7 +106,6 @@
       F('f63','Missi Roti',3,'1 medium roti',145,5.5,21,4.2,4,0.8,1,1),
       F('f64','Jowar Bhakri',3,'1 medium bhakri',130,3.8,26,1.2,3.6,0.5,1,1),
       F('f65','Bajra Roti',3,'1 medium roti',140,4,26,2,4.2,0.5,1,1),
-      // Other Meals (20)
       F('f26','Pav Bhaji',4,'1 plate (2 pav + bhaji)',420,10,58,16.5,6,7.5,1,0),
       F('f27','Pizza',4,'2 slices (regular)',380,14,46,15.5,2.5,5,1,1),
       F('f28','Spaghetti',4,'1 bowl (220g)',340,11,54,8.5,3.5,6.5,1,1),
@@ -132,7 +126,6 @@
       F('f69','Dhokla',4,'4 pieces (140g)',185,7.5,28,4.8,2.8,5.5,1,1),
       F('f70','Masala Dosa',4,'1 dosa w/ sambar',345,8,52,11.5,4.2,2.8,1,0),
       F('f71','Veg Momos',4,'6 steamed pieces',240,6.5,42,5,3.2,2.8,1,1),
-      // Additional Foods (10)
       F('f40','Steamed Rice',5,'1 katori (150g)',195,4,43,0.5,0.6,0.2,1,1),
       F('f41','Jeera Rice',5,'1 katori (150g)',225,4.2,42,4.5,0.9,0.3,1,1),
       F('f42','Curd',5,'1 katori (120g)',85,4.5,5.5,4.8,0,4.5,1,1),
@@ -148,23 +141,72 @@
     const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
     const AVATAR_COLORS = ['#5F8D6B','#F2853F','#3B82F6','#8B5CF6','#EC4899','#14B8A6','#EAB308'];
     const MACRO_REFS = { carbs: 225, fat: 65, fibre: 28, sugar: 30 };
+
     const SMART_FILTERS = [
-      { id: 'high-protein', label: 'High Protein 💪', desc: '10g+ protein per serving' },
-      { id: 'quick', label: 'Quick Meals ⚡', desc: 'Low-prep everyday dishes' },
-      { id: 'veg', label: 'Vegetarian 🥬', desc: 'Egg-free & meat-free' },
-      { id: 'low-cal', label: 'Low Calorie 🥗', desc: '170 kcal or less' },
-      { id: 'favourites', label: 'Family Favourites ❤️', desc: 'Hearted & most cooked' }
-    ];
-    const MACRO_FIELDS = [
-      { key: 'calories', label: 'Calories (kcal)', unit: ' kcal', bar: 'bg-softorange-500', chart: 'bg-softorange-400', chip: 'bg-softorange-50 text-softorange-600' },
-      { key: 'protein', label: 'Protein (g)', unit: 'g', bar: 'bg-sage-500', chart: 'bg-sage-500', chip: 'bg-sage-100 text-sage-700' },
-      { key: 'carbs', label: 'Carbs (g)', unit: 'g', bar: 'bg-amber-400', chart: 'bg-amber-400', chip: 'bg-amber-50 text-amber-700' },
-      { key: 'fat', label: 'Fat (g)', unit: 'g', bar: 'bg-rose-400', chart: 'bg-rose-400', chip: 'bg-rose-50 text-rose-700' },
-      { key: 'fibre', label: 'Fibre (g)', unit: 'g', bar: 'bg-emerald-500', chart: 'bg-emerald-500', chip: 'bg-emerald-50 text-emerald-700' },
-      { key: 'sugar', label: 'Sugar (g)', unit: 'g', bar: 'bg-purple-400', chart: 'bg-purple-400', chip: 'bg-purple-50 text-purple-700' }
+      { id:'high-protein', label:'High Protein 💪', desc:'10g+ protein per serving' },
+      { id:'quick', label:'Quick Meals ⚡', desc:'Low-prep everyday dishes' },
+      { id:'veg', label:'Vegetarian 🥬', desc:'Egg-free & meat-free' },
+      { id:'low-cal', label:'Low Calorie 🥗', desc:'170 kcal or less' },
+      { id:'favourites', label:'Family Favourites ❤️', desc:'Hearted & most cooked' }
     ];
 
-    // Local Date & Week Helpers (Monday–Sunday)
+    const MACRO_FIELDS = [
+      { key:'calories', label:'Calories (kcal)', unit:' kcal', bar:'bg-softorange-500', chart:'bg-softorange-400' },
+      { key:'protein', label:'Protein (g)', unit:'g', bar:'bg-sage-500', chart:'bg-sage-500' },
+      { key:'carbs', label:'Carbs (g)', unit:'g', bar:'bg-amber-400', chart:'bg-amber-400' },
+      { key:'fat', label:'Fat (g)', unit:'g', bar:'bg-rose-400', chart:'bg-rose-400' },
+      { key:'fibre', label:'Fibre (g)', unit:'g', bar:'bg-emerald-500', chart:'bg-emerald-500' },
+      { key:'sugar', label:'Sugar (g)', unit:'g', bar:'bg-purple-400', chart:'bg-purple-400' }
+    ];
+
+    const STATUS_OPTIONS = [
+      { id:'home', icon:'🏠', label:'At Home', short:'Home', pill:'bg-sage-100 text-sage-700 border-sage-200', active:'bg-sage-500 text-white border-sage-500 shadow-sm' },
+      { id:'out', icon:'🍽️', label:'Eating Out', short:'Out', pill:'bg-softorange-50 text-softorange-600 border-softorange-100', active:'bg-softorange-500 text-white border-softorange-500 shadow-sm' },
+      { id:'skip', icon:'⏭️', label:'Skipping', short:'Skip', pill:'bg-gray-100 text-gray-600 border-gray-200', active:'bg-gray-700 text-white border-gray-700 shadow-sm' }
+    ];
+
+    const AI_MOODS = [
+      { id:'any', label:'Any Mood ✨' },
+      { id:'light', label:'Light & Fresh 😌' },
+      { id:'comfort', label:'Comfort & Cozy 🤗' },
+      { id:'quick', label:'Tired / Lazy ⚡' },
+      { id:'spicy', label:'Spicy & Chatpata 🌶️' },
+      { id:'recovery', label:'Under the Weather 🤒' },
+      { id:'festive', label:'Festive / Treat 🎉' }
+    ];
+
+    const AI_DIETS = [
+      { id:'balanced', label:'Balanced ⚖️' },
+      { id:'high-protein', label:'High Protein 💪' },
+      { id:'veg', label:'Pure Veg 🥬' },
+      { id:'egg', label:'Egg-Rich 🥚' },
+      { id:'low-cal', label:'Low Calorie 🥗' },
+      { id:'low-carb', label:'Low Carb 📉' },
+      { id:'low-sugar', label:'Low Sugar 🩸' },
+      { id:'high-fibre', label:'High Fibre 🌾' }
+    ];
+
+    const AI_PROMPTS = [
+      'Tired after work, quick veg high-protein dinner',
+      'Rainy evening comfort meal',
+      'Light gentle food for upset stomach',
+      'Low-sugar high-fibre diabetic-friendly lunch',
+      'Fun weekend treat for the family'
+    ];
+
+    // Dish mood/style traits for intelligent local AI recommendations
+    const TRAIT_LISTS = {
+      comfort: ['dal makhani','rajma','chole','pav bhaji','aloo paratha','paneer butter masala','shahi paneer','khichdi','pizza','spaghetti','kadhi','gatte ki sabji','matar paneer','masala dosa','paneer paratha','fried rice','noodles','cheese toast','gobi paratha'],
+      light: ['khichdi','moong dal','lauki sabji','tinda','curd','curd rice','idli','dhokla','boiled eggs','sambar','dal palak','bhindi','plain roti','chapati','jowar bhakri','lemon rice','boondi raita','vegetable poha','rava upma','toor dal','gawar sabji','karela sabji'],
+      spicy: ['chole','rajma','pav bhaji','egg curry','egg bhurji','paneer kadhai','paneer tikka','masala dosa','masala omelette','soya chaap curry','veg momos','noodles','fried rice','egg fried rice','gatte ki sabji','paneer bhurji','rajma tikki'],
+      recovery: ['khichdi','moong dal','curd rice','idli','lauki sabji','tinda','boiled eggs','curd','rava upma','dal palak','toor dal','plain roti','chapati'],
+      festive: ['paneer butter masala','shahi paneer','dal makhani','paneer tikka','pav bhaji','pizza','sushi','vegetable pulao','chole','masala dosa','paneer paratha','lauki kofta','hara bhara kebab','rajma tikki','spaghetti']
+    };
+    const ONE_BOWL_NAMES = ['idli','dosa','masala dosa','uttapam','pav bhaji','pizza','spaghetti','sushi','fried rice','egg fried rice','noodles','cheese toast','sandwich','besan ka chilla','moong dal chilla','vegetable poha','rava upma','dhokla','veg momos','khichdi','vegetable pulao','curd rice','lemon rice','aloo paratha','paneer paratha','gobi paratha','methi paratha','boiled eggs','masala omelette','rajma tikki','hara bhara kebab'];
+    const DRY_SABJI = ['bhindi','aloo beans','aloo methi','baingan bharta','aloo baingan','tinda','gawar sabji','aloo gobi','karela sabji','lauki sabji','mixed vegetable sabji','paneer bhurji','egg bhurji','egg tomato','paneer tikka'];
+    const DAL_GRAVY = ['toor dal','dal palak','moong dal','chana dal','dal makhani','kadhi','sambar','dal tadka','rajma','chole'];
+
+    // Date, Week & Utility Helpers
     const toISO = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     const parseISO = (s) => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
     const getWeekStartKey = (date = new Date()) => {
@@ -174,11 +216,12 @@
       return toISO(d);
     };
     const shiftWeek = (wk, delta) => { const d = parseISO(wk); d.setDate(d.getDate() + delta * 7); return toISO(d); };
-    const fmtDate = (d) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    const fmtDate = (d) => d.toLocaleDateString('en-IN', { day:'numeric', month:'short' });
     const fmtDayDate = (wk, idx) => { const d = parseISO(wk); d.setDate(d.getDate() + idx); return fmtDate(d); };
     const fmtWeekRange = (wk) => { const s = parseISO(wk), e = parseISO(wk); e.setDate(e.getDate() + 6); return `${fmtDate(s)} – ${fmtDate(e)}`; };
     const getTodayName = () => ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
-    const createEmptyWeek = () => { const w = {}; DAYS.forEach(d => { w[d] = { lunch: [], dinner: [] }; }); return w; };
+    const createEmptyDay = () => ({ lunch:[], dinner:[], statuses:{ lunch:{}, dinner:{} }, outLogs:{ lunch:{}, dinner:{} } });
+    const createEmptyWeek = () => { const w = {}; DAYS.forEach(d => { w[d] = createEmptyDay(); }); return w; };
     const countWeekMeals = (w) => !w ? 0 : DAYS.reduce((s,d) => s + (w[d]?.lunch?.length||0) + (w[d]?.dinner?.length||0), 0);
     const hasWeekMeals = (w) => countWeekMeals(w) > 0;
     const round1 = (n) => Math.round((Number(n)||0)*10)/10;
@@ -188,14 +231,26 @@
     const extractCode = (s) => { const t=(s||'').trim(); const m=t.match(/[?&]group=([A-Za-z0-9_-]+)/i); return m?m[1].toUpperCase():t.replace(/[^A-Za-z0-9]/g,'').toUpperCase(); };
     const timeAgo = (ts) => { if(!ts)return'just now'; const s=Math.max(0,Math.floor((Date.now()-ts)/1000)); return s<60?'just now':s<3600?`${Math.floor(s/60)}m ago`:s<86400?`${Math.floor(s/3600)}h ago`:`${Math.floor(s/86400)}d ago`; };
 
-    // Migrates older single weekPlan into weeks[currentWeekKey] automatically
+    const normalizeDay = (raw) => ({
+      lunch: raw?.lunch || [],
+      dinner: raw?.dinner || [],
+      statuses: { lunch: raw?.statuses?.lunch || {}, dinner: raw?.statuses?.dinner || {} },
+      outLogs: { lunch: raw?.outLogs?.lunch || {}, dinner: raw?.outLogs?.dinner || {} }
+    });
+
     const normalizeData = (raw, fallbackWk) => {
       const inc = raw || {}, weeks = {};
       if (inc.weeks && typeof inc.weeks === 'object') {
-        Object.entries(inc.weeks).forEach(([k,v]) => { weeks[k] = { ...createEmptyWeek(), ...v }; });
+        Object.entries(inc.weeks).forEach(([k,v]) => {
+          const w = createEmptyWeek();
+          DAYS.forEach(d => { w[d] = normalizeDay(v?.[d]); });
+          weeks[k] = w;
+        });
       }
       if (inc.weekPlan && hasWeekMeals(inc.weekPlan) && !Object.keys(weeks).length) {
-        weeks[fallbackWk] = { ...createEmptyWeek(), ...inc.weekPlan };
+        const w = createEmptyWeek();
+        DAYS.forEach(d => { w[d] = normalizeDay(inc.weekPlan?.[d]); });
+        weeks[fallbackWk] = w;
       }
       return {
         familyName: inc.familyName || '',
@@ -220,6 +275,186 @@
       };
     };
 
+    const getMealStatus = (dayObj, mt, mId) => (mId && dayObj?.statuses?.[mt]?.[mId]) || 'home';
+    const getOutLog = (dayObj, mt, mId) => (mId && dayObj?.outLogs?.[mt]?.[mId]) || { cal:'', prot:'', note:'' };
+    const getQty = (dish, mId) => dish.quantities && mId && dish.quantities[mId] !== undefined ? dish.quantities[mId] : (dish.defaultQty || 1);
+
+    const sumDishList = (dishes, mId, foods) => (dishes||[]).reduce((a, d) => {
+      const q = getQty(d, mId), m = resolveMacros(d, foods);
+      a.calories += Math.round(m.calories * q);
+      a.protein = round1(a.protein + m.protein * q);
+      a.carbs = round1(a.carbs + m.carbs * q);
+      a.fat = round1(a.fat + m.fat * q);
+      a.fibre = round1(a.fibre + m.fibre * q);
+      a.sugar = round1(a.sugar + m.sugar * q);
+      return a;
+    }, { calories:0, protein:0, carbs:0, fat:0, fibre:0, sugar:0 });
+
+    const getEffectiveMealTotals = (dayObj, mt, mId, foods) => {
+      const status = getMealStatus(dayObj, mt, mId);
+      if (status === 'skip') return { calories:0, protein:0, carbs:0, fat:0, fibre:0, sugar:0, status:'skip', countsForGoal:false };
+      if (status === 'out') {
+        const log = getOutLog(dayObj, mt, mId);
+        const c = Math.max(0, Number(log.cal) || 0), p = Math.max(0, Number(log.prot) || 0);
+        return { calories:Math.round(c), protein:round1(p), carbs:0, fat:0, fibre:0, sugar:0, status:'out', note:log.note||'', countsForGoal:(c>0||p>0) };
+      }
+      return { ...sumDishList(dayObj?.[mt]||[], mId, foods), status:'home', countsForGoal:true };
+    };
+
+    // Built-In Smart AI Meal Recommendation Engine
+    function parseAIPrompt(text) {
+      const t = (text || '').toLowerCase();
+      const moods = [], diets = [];
+      if (/comfort|cozy|rain|rainy|warm|homely|soul|bad day|stressed/.test(t)) moods.push('comfort');
+      if (/light|fresh|clean|easy|summer|hot|not hungry|heavy lunch|simple/.test(t)) moods.push('light');
+      if (/tired|lazy|busy|fast|quick|rush|no time|short|exhausted/.test(t)) moods.push('quick');
+      if (/spicy|chatpata|masala|tangy|street|bold|tasty/.test(t)) moods.push('spicy');
+      if (/sick|unwell|fever|cold|cough|stomach|upset|mild|recovery|gentle/.test(t)) moods.push('recovery');
+      if (/party|festive|weekend|celebrat|special|treat|guest|cheat/.test(t)) moods.push('festive');
+      if (/protein|gym|workout|muscle/.test(t)) diets.push('high-protein');
+      if (/low cal|weight|diet|slim|fat loss|light cal/.test(t)) diets.push('low-cal');
+      if (/pure veg|vegetarian|no egg|veg\b/.test(t)) diets.push('veg');
+      if (/egg|anda|non[- ]?veg/.test(t)) diets.push('egg');
+      if (/sugar|diabet/.test(t)) diets.push('low-sugar');
+      if (/fib(re|er)|gut|digestion/.test(t)) diets.push('high-fibre');
+      if (/low carb|keto|less carb|no rice|no roti/.test(t)) diets.push('low-carb');
+      return { moods, diets };
+    }
+
+    function comboTotals(items) {
+      return items.reduce((a, it) => {
+        const q = it.qty || 1;
+        a.calories += Math.round(it.food.calories * q);
+        a.protein = round1(a.protein + it.food.protein * q);
+        a.carbs = round1(a.carbs + (it.food.carbs||0) * q);
+        a.fat = round1(a.fat + (it.food.fat||0) * q);
+        a.fibre = round1(a.fibre + (it.food.fibre||0) * q);
+        a.sugar = round1(a.sugar + (it.food.sugar||0) * q);
+        return a;
+      }, { calories:0, protein:0, carbs:0, fat:0, fibre:0, sugar:0 });
+    }
+
+    function buildMealCombos({ foods, mood, diet, prompt, mealSlot, avoidNames, favIds, remCal, remProt, seed = 0 }) {
+      const parsed = parseAIPrompt(prompt);
+      const activeMoods = new Set([...(mood && mood !== 'any' ? [mood] : []), ...parsed.moods]);
+      const activeDiets = new Set([...(diet && diet !== 'balanced' ? [diet] : []), ...parsed.diets]);
+      const pureVeg = activeDiets.has('veg') && !activeDiets.has('egg');
+      const wantsEgg = activeDiets.has('egg');
+      const byName = (nm) => foods.find(f => f.name.toLowerCase() === nm);
+
+      // Pool filtered for veg/avoid
+      const pool = foods.filter(f => {
+        if (pureVeg && f.isVeg === false) return false;
+        return true;
+      });
+
+      const scoreFood = (f) => {
+        const nm = f.name.toLowerCase();
+        let sc = 10;
+        if (activeMoods.has('quick') && f.isQuick) sc += 20;
+        activeMoods.forEach(m => {
+          if (m !== 'quick' && (TRAIT_LISTS[m] || []).includes(nm)) sc += 22;
+        });
+        if (activeDiets.has('high-protein')) sc += f.protein * 2.2;
+        if (activeDiets.has('low-cal')) sc += Math.max(0, (320 - f.calories) / 10);
+        if (activeDiets.has('low-carb')) sc += Math.max(0, (35 - (f.carbs||0)) * 0.9);
+        if (activeDiets.has('low-sugar')) sc += Math.max(0, (6 - (f.sugar||0)) * 4);
+        if (activeDiets.has('high-fibre')) sc += (f.fibre||0) * 4.5;
+        if (wantsEgg && f.isVeg === false) sc += 28;
+        if (favIds.includes(f.id)) sc += 9;
+        if (avoidNames.has(nm)) sc -= 18;
+        // Prefer main dishes over plain roti/rice/curd as the anchor
+        if (f.category === CATEGORIES[3] || f.category === CATEGORIES[5]) {
+          if (!['khichdi','vegetable pulao','curd rice','lemon rice','dal tadka','mixed vegetable sabji'].includes(nm)) sc -= 25;
+        }
+        // Subtle calorie/protein gap alignment
+        if (remProt >= 20 && f.protein >= 10) sc += 8;
+        if (remCal > 0 && remCal <= 450 && f.calories <= 200) sc += 8;
+        // Slight deterministic shuffle per seed
+        const hash = ((f.id.charCodeAt(1)||7) + f.name.length * 3 + seed * 11) % 7;
+        return sc + hash;
+      };
+
+      const buildSide = (main) => {
+        const nm = main.name.toLowerCase();
+        const items = [{ food: main, qty: 1 }];
+        const isOneBowl = ONE_BOWL_NAMES.includes(nm);
+        const isDal = DAL_GRAVY.includes(nm);
+        const isDry = DRY_SABJI.includes(nm);
+        const curd = byName('Curd'), raita = byName('Boondi Raita');
+        const roti = byName(activeDiets.has('high-fibre') ? 'Missi Roti' : activeMoods.has('light') ? 'Jowar Bhakri' : 'Plain Roti');
+        const rice = byName(activeMoods.has('comfort') || activeMoods.has('festive') ? 'Jeera Rice' : 'Steamed Rice');
+        const dal = byName(activeMoods.has('recovery') || activeMoods.has('quick') ? 'Moong Dal' : activeDiets.has('high-protein') ? 'Dal Palak' : 'Toor Dal');
+
+        if (isOneBowl) {
+          if (['idli','dosa','masala dosa','uttapam'].includes(nm)) {
+            const s = byName('Sambar'); if (s) items.push({ food: s, qty: 1 });
+          } else if (['khichdi','aloo paratha','paneer paratha','gobi paratha','methi paratha','vegetable pulao','lemon rice'].includes(nm)) {
+            if (curd) items.push({ food: raita && activeMoods.has('festive') ? raita : curd, qty: 1 });
+          } else if (activeDiets.has('high-protein') && curd) {
+            const boost = wantsEgg ? byName('Boiled Eggs') : byName('Paneer Tikka');
+            items.push({ food: boost || curd, qty: 1 });
+          }
+        } else {
+          if (activeDiets.has('low-carb')) {
+            if (curd && nm !== 'curd') items.push({ food: curd, qty: 1 });
+            const extra = (nm.includes('paneer') || nm.includes('egg')) ? byName('Bhindi') : (wantsEgg ? byName('Boiled Eggs') : byName('Paneer Tikka'));
+            if (extra && extra.id !== main.id) items.push({ food: extra, qty: 1 });
+          } else if (isDal) {
+            if (rice && (['rajma','chole','kadhi','sambar','toor dal','moong dal','dal tadka'].includes(nm) || activeMoods.has('comfort'))) {
+              items.push({ food: rice, qty: 1 });
+            } else if (roti) {
+              items.push({ food: roti, qty: 2 });
+            }
+            if (curd && !nm.includes('kadhi')) items.push({ food: curd, qty: 1 });
+          } else if (isDry) {
+            if (dal) items.push({ food: dal, qty: 1 });
+            if (roti) items.push({ food: roti, qty: activeDiets.has('low-cal') ? 1 : 2 });
+          } else {
+            // Paneer / Egg curry / Gravy sabji
+            if (roti) items.push({ food: roti, qty: activeDiets.has('low-cal') ? 1 : 2 });
+            if (curd && !nm.includes('egg')) items.push({ food: raita && activeMoods.has('festive') ? raita : curd, qty: 1 });
+          }
+        }
+        return items;
+      };
+
+      const ranked = [...pool].sort((a,b) => scoreFood(b) - scoreFood(a));
+      const picks = [];
+      const usedMainIds = new Set();
+
+      const tryPick = (candidate, title, badge) => {
+        if (!candidate || usedMainIds.has(candidate.id)) return;
+        usedMainIds.add(candidate.id);
+        const items = buildSide(candidate);
+        const totals = comboTotals(items);
+        const reasons = [];
+        if (activeMoods.size) reasons.push(`fits ${[...activeMoods].slice(0,2).join(' & ')} mood`);
+        if (activeDiets.size) reasons.push(`aligned with ${[...activeDiets].slice(0,2).join(', ').replace(/-/g,' ')}`);
+        if (remProt > 0 && totals.protein >= 12) reasons.push(`covers ~${Math.min(100, Math.round((totals.protein/Math.max(remProt,1))*100))}% of remaining protein`);
+        if (candidate.isQuick) reasons.push('quick prep');
+        if (favIds.includes(candidate.id)) reasons.push('saved family favourite');
+        picks.push({
+          id: `${mealSlot}_${candidate.id}_${seed}`,
+          meal: mealSlot,
+          title,
+          badge,
+          comboName: items.map(x => `${x.qty > 1 ? x.qty+'× ' : ''}${x.food.name}`).join(' + '),
+          items,
+          totals,
+          reason: reasons.length ? reasons.join(' • ') : 'Balanced everyday homemade combination.'
+        });
+      };
+
+      tryPick(ranked[seed % Math.min(4, ranked.length)], 'Best Match', '⭐ Top Pick');
+      const lightAlt = ranked.find(f => !usedMainIds.has(f.id) && (f.isQuick || f.calories <= 200));
+      tryPick(lightAlt || ranked.find(f => !usedMainIds.has(f.id)), 'Quick / Lighter Choice', '⚡ Easy Option');
+      const protAlt = ranked.find(f => !usedMainIds.has(f.id) && f.protein >= 10);
+      tryPick(protAlt || ranked.find(f => !usedMainIds.has(f.id)), 'Protein & Flavour Boost', '💪 Smart Balance');
+      return picks;
+    }
+
+    // UI Helper Components
     function MacroRow({ calories=0, protein=0, carbs=0, fat=0, fibre=0, sugar=0, compact=false }) {
       const sz = compact ? 'text-[10px] px-1.5 py-0.5' : 'text-[11px] px-2 py-0.5';
       return (
@@ -241,20 +476,17 @@
       const [sel, setSel] = useState(null);
       const [qty, setQty] = useState(1);
       const ref = useRef(null);
-
       useEffect(() => {
         const fn = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
         document.addEventListener('mousedown', fn);
         return () => document.removeEventListener('mousedown', fn);
       }, []);
-
       const grouped = useMemo(() => {
         const q = search.trim().toLowerCase(), map = {};
         foods.filter(f => (!onlyFavs || favouriteIds.includes(f.id)) && (!q || f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q)))
           .forEach(f => { (map[f.category] = map[f.category] || []).push(f); });
         return map;
       }, [foods, search, onlyFavs, favouriteIds]);
-
       const btnCls = accent === 'orange' ? 'bg-softorange-500 hover:bg-softorange-600' : 'bg-sage-500 hover:bg-sage-600';
 
       return (
@@ -275,7 +507,7 @@
               className="w-full px-4 py-3 text-base rounded-2xl border-2 border-sage-200 bg-white focus:outline-none focus:border-sage-500"
             />
             {open && (
-              <div className="absolute z-30 mt-2 w-full max-h-80 overflow-y-auto bg-white rounded-2xl shadow-xl border border-sage-200 p-2">
+              <div className="absolute z-30 mt-2 w-full max-h-72 overflow-y-auto bg-white rounded-2xl shadow-xl border border-sage-200 p-2">
                 {!Object.keys(grouped).length ? (
                   <p className="text-sm text-gray-500 p-4 text-center">{onlyFavs ? 'No favourites yet — tap 🤍 on any dish!' : 'No match found. Try Custom Foods!'}</p>
                 ) : Object.entries(grouped).map(([cat, items]) => (
@@ -295,8 +527,7 @@
                             <div className="text-[11px] text-gray-500 mb-1">{food.serving}</div>
                             <MacroRow compact {...food} />
                           </div>
-                          <button type="button" onClick={(e) => { e.stopPropagation(); onToggleFav(food.id, food.name); }}
-                            className="p-1.5 rounded-lg hover:bg-rose-50 text-base shrink-0" title={fav?'Remove Favourite':'Save Favourite'}>
+                          <button type="button" onClick={(e) => { e.stopPropagation(); onToggleFav(food.id, food.name); }} className="p-1.5 rounded-lg hover:bg-rose-50 text-base shrink-0">
                             {fav ? '❤️' : '🤍'}
                           </button>
                         </div>
@@ -323,6 +554,89 @@
       );
     }
 
+    // Per-Member Eating Out / Skip Meal Toggle + Family Headcount
+    function MealStatusPanel({ dayObj, mealType, members, activeMember, onSetStatus, onSaveOutLog }) {
+      const myStatus = activeMember ? getMealStatus(dayObj, mealType, activeMember.id) : 'home';
+      const myLog = activeMember ? getOutLog(dayObj, mealType, activeMember.id) : { cal:'', prot:'', note:'' };
+      const [estOpen, setEstOpen] = useState(false);
+      const [cal, setCal] = useState(myLog.cal || '');
+      const [prot, setProt] = useState(myLog.prot || '');
+      const [note, setNote] = useState(myLog.note || '');
+
+      useEffect(() => { setCal(myLog.cal || ''); setProt(myLog.prot || ''); setNote(myLog.note || ''); }, [myLog.cal, myLog.prot, myLog.note, activeMember?.id, mealType]);
+
+      const homeList = members.filter(m => getMealStatus(dayObj, mealType, m.id) === 'home');
+      const outList = members.filter(m => getMealStatus(dayObj, mealType, m.id) === 'out');
+      const skipList = members.filter(m => getMealStatus(dayObj, mealType, m.id) === 'skip');
+
+      return (
+        <div className="p-3.5 rounded-2xl bg-cream border border-sage-200 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-bold text-gray-600 uppercase">
+              {activeMember ? `${activeMember.name}'s ${mealType}:` : `Your ${mealType} status:`}
+            </span>
+            {members.length > 0 && (
+              <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${homeList.length===0?'bg-gray-200 text-gray-700':'bg-sage-100 text-sage-700'}`}>
+                {homeList.length === 0 ? '🍳 No home cooking needed' : `🍳 Cook for ${homeList.length} of ${members.length}`}
+              </span>
+            )}
+          </div>
+
+          {activeMember && (
+            <div className="grid grid-cols-3 gap-1.5">
+              {STATUS_OPTIONS.map(opt => (
+                <button key={opt.id} type="button" onClick={() => onSetStatus(mealType, opt.id)}
+                  className={`py-2 px-2 rounded-xl border text-xs font-bold transition ${myStatus===opt.id ? opt.active : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}>
+                  {opt.icon} {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {activeMember && myStatus === 'out' && (
+            <div className="bg-white rounded-xl p-2.5 border border-softorange-100 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] text-softorange-600 font-semibold">
+                  {myLog.cal || myLog.prot ? `Logged: ${myLog.cal||0} kcal • ${myLog.prot||0}g P` : 'Excluded from daily target (or log estimate)'}
+                </span>
+                <button type="button" onClick={() => setEstOpen(v=>!v)} className="text-[11px] font-bold text-sage-600 hover:underline">
+                  {estOpen ? 'Hide' : myLog.cal || myLog.prot ? 'Edit Est.' : '+ Log Est.'}
+                </button>
+              </div>
+              {estOpen && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  <input type="number" placeholder="Est. kcal" value={cal} onChange={e=>setCal(e.target.value)} className="px-2.5 py-1.5 rounded-lg border border-sage-200 text-xs" />
+                  <input type="number" placeholder="Est. protein (g)" value={prot} onChange={e=>setProt(e.target.value)} className="px-2.5 py-1.5 rounded-lg border border-sage-200 text-xs" />
+                  <input type="text" placeholder="Place/note (opt.)" value={note} onChange={e=>setNote(e.target.value)} className="col-span-2 sm:col-span-1 px-2.5 py-1.5 rounded-lg border border-sage-200 text-xs" />
+                  <button type="button" onClick={() => { onSaveOutLog(mealType, { cal, prot, note }); setEstOpen(false); }} className="col-span-2 sm:col-span-3 bg-softorange-500 text-white text-xs font-bold py-1.5 rounded-lg">Save Eating Out Estimate</button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeMember && myStatus === 'skip' && (
+            <div className="text-[11px] text-gray-600 bg-white rounded-xl px-3 py-2 border border-gray-200">
+              ⏭️ Marked as skipped — your daily goal adjusts automatically so your dashboard stays balanced.
+            </div>
+          )}
+
+          {members.length > 1 && (
+            <div className="flex flex-wrap gap-1 pt-1 border-t border-sage-100">
+              {members.map(m => {
+                const st = getMealStatus(dayObj, mealType, m.id);
+                const opt = STATUS_OPTIONS.find(x => x.id === st) || STATUS_OPTIONS[0];
+                return (
+                  <span key={m.id} className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${opt.pill}`}>
+                    {opt.icon} {m.name}: {opt.short}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      );
+    }
+
     function App() {
       const [activeTab, setActiveTab] = useState('home');
       const [realWeekKey, setRealWeekKey] = useState(() => getWeekStartKey());
@@ -336,6 +650,18 @@
       const [smartFilter, setSmartFilter] = useState('high-protein');
       const [favTab, setFavTab] = useState('cook-again');
       const [chartMetric, setChartMetric] = useState('calories');
+
+      // AI Chef State
+      const [aiMood, setAiMood] = useState('any');
+      const [aiDiet, setAiDiet] = useState('balanced');
+      const [aiSlot, setAiSlot] = useState('dinner'); // 'lunch' | 'dinner' | 'both'
+      const [aiPrompt, setAiPrompt] = useState('');
+      const [aiSeed, setAiSeed] = useState(0);
+      const [aiLoading, setAiLoading] = useState(false);
+      const [aiLiveResults, setAiLiveResults] = useState(null);
+      const [aiShowKeyBox, setAiShowKeyBox] = useState(false);
+      const [geminiKey, setGeminiKey] = useState(() => localStorage.getItem('ffp_gemini_key') || '');
+      const [geminiModel, setGeminiModel] = useState(() => localStorage.getItem('ffp_gemini_model') || 'gemini-2.5-flash');
 
       const [groupCode, setGroupCode] = useState(() => localStorage.getItem('ffp_group_code') || '');
       const [activeMemberId, setActiveMemberId] = useState(() => localStorage.getItem('ffp_member_id') || '');
@@ -354,7 +680,6 @@
       const [invitePreview, setInvitePreview] = useState(null);
       const [inviteName, setInviteName] = useState('');
       const [inviteLoading, setInviteLoading] = useState(false);
-
       const [starterName, setStarterName] = useState('');
       const [createFamName, setCreateFamName] = useState('');
       const [joinInput, setJoinInput] = useState('');
@@ -364,7 +689,7 @@
       const [customForm, setCustomForm] = useState({ id:null, name:'', serving:'1 bowl', calories:'', protein:'', carbs:'', fat:'', fibre:'', sugar:'', isVeg:true, isQuick:false, category:CATEGORIES[0] });
       const [newMem, setNewMem] = useState({ name:'', cal:1800, prot:65 });
 
-      const notify = (msg) => { setToast(msg); setTimeout(() => setToast(''), 3000); };
+      const notify = (msg) => { setToast(msg); setTimeout(() => setToast(''), 3200); };
 
       // Seamless automatic weekly rollover past Sunday midnight
       useEffect(() => {
@@ -422,6 +747,8 @@
       useEffect(() => { groupCode ? localStorage.setItem('ffp_group_code', groupCode) : localStorage.removeItem('ffp_group_code'); }, [groupCode]);
       useEffect(() => { activeMemberId ? localStorage.setItem('ffp_member_id', activeMemberId) : localStorage.removeItem('ffp_member_id'); }, [activeMemberId]);
       useEffect(() => { if (!groupCode) localStorage.setItem('ffp_solo_data', JSON.stringify(groupData)); }, [groupData, groupCode]);
+      useEffect(() => { geminiKey ? localStorage.setItem('ffp_gemini_key', geminiKey) : localStorage.removeItem('ffp_gemini_key'); }, [geminiKey]);
+      useEffect(() => { if (geminiModel) localStorage.setItem('ffp_gemini_model', geminiModel); }, [geminiModel]);
 
       const activeMember = useMemo(() => groupData.members.find(m => m.id === activeMemberId) || groupData.members[0] || null, [groupData.members, activeMemberId]);
       useEffect(() => { if (activeMember && activeMember.id !== activeMemberId) setActiveMemberId(activeMember.id); }, [activeMember, activeMemberId]);
@@ -450,46 +777,56 @@
       const ensureWeek = (draft, wk) => {
         if (!draft.weeks) draft.weeks = {};
         if (!draft.weeks[wk]) draft.weeks[wk] = createEmptyWeek();
-        else DAYS.forEach(d => { if (!draft.weeks[wk][d]) draft.weeks[wk][d] = { lunch: [], dinner: [] }; });
+        else DAYS.forEach(d => { draft.weeks[wk][d] = normalizeDay(draft.weeks[wk][d]); });
         return draft.weeks[wk];
       };
 
       const activeWeekPlan = useMemo(() => {
         const raw = groupData.weeks?.[selectedWeekKey], base = createEmptyWeek();
-        if (raw) DAYS.forEach(d => { base[d] = { lunch: raw[d]?.lunch || [], dinner: raw[d]?.dinner || [] }; });
+        if (raw) DAYS.forEach(d => { base[d] = normalizeDay(raw[d]); });
         return base;
       }, [groupData.weeks, selectedWeekKey]);
 
-      const getQty = (dish, mId) => dish.quantities && mId && dish.quantities[mId] !== undefined ? dish.quantities[mId] : (dish.defaultQty || 1);
+      const dayPlan = activeWeekPlan[selectedDay] || createEmptyDay();
 
-      const calcTotals = (dishes, mId) => (dishes||[]).reduce((a, d) => {
-        const q = getQty(d, mId), m = resolveMacros(d, allFoods);
-        a.calories += Math.round(m.calories * q);
-        a.protein = round1(a.protein + m.protein * q);
-        a.carbs = round1(a.carbs + m.carbs * q);
-        a.fat = round1(a.fat + m.fat * q);
-        a.fibre = round1(a.fibre + m.fibre * q);
-        a.sugar = round1(a.sugar + m.sugar * q);
-        return a;
-      }, { calories:0, protein:0, carbs:0, fat:0, fibre:0, sugar:0 });
+      // Effective totals for active member accounting for Eating Out / Skipping
+      const getDaySummary = (dObj, mId, mCalGoal, mProtGoal) => {
+        const l = getEffectiveMealTotals(dObj, 'lunch', mId, allFoods);
+        const dn = getEffectiveMealTotals(dObj, 'dinner', mId, allFoods);
+        const activeMeals = (l.countsForGoal ? 1 : 0) + (dn.countsForGoal ? 1 : 0);
+        const adjCalGoal = activeMeals === 0 ? 0 : activeMeals === 1 ? Math.round(mCalGoal / 2) : mCalGoal;
+        const adjProtGoal = activeMeals === 0 ? 0 : activeMeals === 1 ? round1(mProtGoal / 2) : mProtGoal;
+        return {
+          lunch: l, dinner: dn, activeMeals, adjCalGoal, adjProtGoal,
+          total: {
+            calories: l.calories + dn.calories, protein: round1(l.protein + dn.protein),
+            carbs: round1(l.carbs + dn.carbs), fat: round1(l.fat + dn.fat),
+            fibre: round1(l.fibre + dn.fibre), sugar: round1(l.sugar + dn.sugar)
+          }
+        };
+      };
 
-      // "Cook Again" dish history across all saved weeks
+      const calGoal = activeMember?.calorieGoal || 1800, protGoal = activeMember?.proteinGoal || 65;
+      const daySummary = useMemo(() => getDaySummary(dayPlan, activeMember?.id, calGoal, protGoal), [dayPlan, activeMember, calGoal, protGoal, allFoods]);
+      const lunchHomeT = useMemo(() => sumDishList(dayPlan.lunch, activeMember?.id, allFoods), [dayPlan.lunch, activeMember, allFoods]);
+      const dinnerHomeT = useMemo(() => sumDishList(dayPlan.dinner, activeMember?.id, allFoods), [dayPlan.dinner, activeMember, allFoods]);
+      const remProt = daySummary.activeMeals === 0 ? 0 : Math.max(0, round1(daySummary.adjProtGoal - daySummary.total.protein));
+      const remCal = daySummary.activeMeals === 0 ? 0 : Math.max(0, daySummary.adjCalGoal - daySummary.total.calories);
+
+      // Cook Again history across saved weeks
       const cookAgainItems = useMemo(() => {
         const map = {};
         Object.keys(groupData.weeks || {}).sort().forEach(wk => {
           const wObj = groupData.weeks[wk]; if (!wObj) return;
           DAYS.forEach((day, di) => {
-            const dt = parseISO(wk); dt.setDate(dt.getDate() + di);
-            const iso = toISO(dt);
+            const dt = parseISO(wk); dt.setDate(dt.getDate() + di); const iso = toISO(dt);
             ['lunch','dinner'].forEach(mt => {
               (wObj[day]?.[mt] || []).forEach(dish => {
                 const key = (dish.name||'').trim().toLowerCase(); if (!key) return;
                 const m = resolveMacros(dish, allFoods);
-                if (!map[key]) map[key] = { key, foodId: dish.foodId, name: dish.name, serving: dish.serving||'1 serving', ...m, count: 0, lastIso: iso, lastLabel: `${day.slice(0,3)}, ${fmtDate(dt)}` };
+                if (!map[key]) map[key] = { key, foodId: dish.foodId, name: dish.name, serving: dish.serving||'1 serving', ...m, count:0, lastIso:iso, lastLabel:`${day.slice(0,3)}, ${fmtDate(dt)}` };
                 map[key].count++;
-                if (iso >= map[key].lastIso) {
-                  Object.assign(map[key], m, { lastIso: iso, lastLabel: `${day.slice(0,3)}, ${fmtDate(dt)}`, serving: dish.serving || map[key].serving });
-                }
+                if (iso >= map[key].lastIso) Object.assign(map[key], m, { lastIso:iso, lastLabel:`${day.slice(0,3)}, ${fmtDate(dt)}`, serving: dish.serving || map[key].serving });
               });
             });
           });
@@ -509,6 +846,72 @@
         return [...favs, ...extras];
       }, [allFoods, smartFilter, favouriteIds, cookAgainItems]);
 
+      // Built-in AI Suggestions (computed instantaneously whenever mood/diet/prompt/shuffle changes)
+      const builtInAISuggestions = useMemo(() => {
+        const avoidLunch = new Set((dayPlan.dinner||[]).map(d => d.name.toLowerCase()));
+        const avoidDinner = new Set((dayPlan.lunch||[]).map(d => d.name.toLowerCase()));
+        if (aiSlot === 'both') {
+          const lPicks = buildMealCombos({ foods: allFoods, mood: aiMood, diet: aiDiet, prompt: aiPrompt, mealSlot: 'lunch', avoidNames: new Set(), favIds: favouriteIds, remCal: Math.round(calGoal/2), remProt: Math.round(protGoal/2), seed: aiSeed });
+          const avoidForD = new Set(lPicks[0]?.items.map(x => x.food.name.toLowerCase()) || []);
+          const dPicks = buildMealCombos({ foods: allFoods, mood: aiMood, diet: aiDiet, prompt: aiPrompt, mealSlot: 'dinner', avoidNames: avoidForD, favIds: favouriteIds, remCal: Math.round(calGoal/2), remProt: Math.round(protGoal/2), seed: aiSeed + 3 });
+          return [...lPicks.slice(0,2), ...dPicks.slice(0,2)];
+        }
+        return buildMealCombos({
+          foods: allFoods, mood: aiMood, diet: aiDiet, prompt: aiPrompt, mealSlot: aiSlot,
+          avoidNames: aiSlot === 'lunch' ? avoidLunch : avoidDinner,
+          favIds: favouriteIds, remCal, remProt, seed: aiSeed
+        });
+      }, [allFoods, aiMood, aiDiet, aiPrompt, aiSlot, aiSeed, dayPlan.lunch, dayPlan.dinner, favouriteIds, remCal, remProt, calGoal, protGoal]);
+
+      // Optional Live Gemini AI API Call (uses user's own localStorage key, never hardcoded)
+      const runLiveGeminiAI = async () => {
+        if (!geminiKey.trim()) { setAiLiveResults(null); setAiSeed(s => s + 1); return; }
+        setAiLoading(true);
+        try {
+          const menuNames = allFoods.map(f => `${f.name} (${f.calories}kcal, P${f.protein}g, ${f.isVeg?'Veg':'Egg'})`).join(', ');
+          const sys = `You are a helpful Indian family meal-planning chef. Suggest 3 balanced homemade meal combos using dish names from this menu whenever possible: ${menuNames}.
+Active user remaining daily goal: ${remCal} kcal, ${remProt}g protein. Meal slot: ${aiSlot}. Mood: ${aiMood}. Diet: ${aiDiet}. User request: "${aiPrompt || 'Suggest great meals'}".
+Respond ONLY with valid JSON array of 3 objects: [{"meal":"lunch"|"dinner","title":"short title","badge":"emoji tag","items":[{"name":"exact menu dish name","qty":1}],"reason":"1 concise sentence explaining why it fits"}].`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel.trim() || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(geminiKey.trim())}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: sys }] }], generationConfig: { responseMimeType: 'application/json' } })
+          });
+          if (!res.ok) throw new Error(`API ${res.status}`);
+          const data = await res.json();
+          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+          const parsed = JSON.parse(rawText);
+          const mapped = (Array.isArray(parsed) ? parsed : []).map((c, idx) => {
+            const items = (c.items || []).map(it => {
+              const found = allFoods.find(f => f.name.toLowerCase() === (it.name||'').toLowerCase());
+              return found ? { food: found, qty: Math.max(0.5, Number(it.qty)||1) } : null;
+            }).filter(Boolean);
+            if (!items.length) return null;
+            return {
+              id: `gem_${idx}_${Date.now()}`,
+              meal: c.meal === 'lunch' || c.meal === 'dinner' ? c.meal : (aiSlot === 'lunch' ? 'lunch' : 'dinner'),
+              title: c.title || 'Live AI Pick',
+              badge: c.badge || '✨ Gemini AI',
+              comboName: items.map(x => `${x.qty>1?x.qty+'× ':''}${x.food.name}`).join(' + '),
+              items,
+              totals: comboTotals(items),
+              reason: c.reason || 'Tailored to your mood and diet.'
+            };
+          }).filter(Boolean);
+          if (!mapped.length) throw new Error('No menu matches');
+          setAiLiveResults(mapped);
+          notify('✨ Fresh suggestions from Gemini AI!');
+        } catch {
+          setAiLiveResults(null);
+          setAiSeed(s => s + 1);
+          notify('Live API unavailable — showing Smart Built-In AI ideas instead.');
+        } finally {
+          setAiLoading(false);
+        }
+      };
+
+      const aiDisplayed = aiLiveResults || builtInAISuggestions;
+
       const savedWeeksList = useMemo(() => {
         const keys = new Set([realWeekKey, ...Object.keys(groupData.weeks || {})]);
         return Array.from(keys).sort((a,b) => b.localeCompare(a))
@@ -517,15 +920,15 @@
             const wObj = groupData.weeks?.[wk] || createEmptyWeek();
             let totalCal=0, totalProt=0, plannedDays=0;
             DAYS.forEach(d => {
-              const l = calcTotals(wObj[d]?.lunch, activeMember?.id), dn = calcTotals(wObj[d]?.dinner, activeMember?.id);
-              if ((wObj[d]?.lunch?.length||0)+(wObj[d]?.dinner?.length||0) > 0) plannedDays++;
-              totalCal += l.calories + dn.calories; totalProt += l.protein + dn.protein;
+              const s = getDaySummary(normalizeDay(wObj[d]), activeMember?.id, calGoal, protGoal);
+              if (s.total.calories > 0 || (wObj[d]?.lunch?.length||0)+(wObj[d]?.dinner?.length||0) > 0) plannedDays++;
+              totalCal += s.total.calories; totalProt += s.total.protein;
             });
-            return { weekKey: wk, label: fmtWeekRange(wk), isCurrent: wk === realWeekKey, mealCount: countWeekMeals(wObj), plannedDays, avgCal: plannedDays?Math.round(totalCal/plannedDays):0, avgProt: plannedDays?round1(totalProt/plannedDays):0 };
+            return { weekKey:wk, label:fmtWeekRange(wk), isCurrent:wk===realWeekKey, mealCount:countWeekMeals(wObj), plannedDays, avgCal:plannedDays?Math.round(totalCal/plannedDays):0, avgProt:plannedDays?round1(totalProt/plannedDays):0 };
           });
-      }, [groupData.weeks, realWeekKey, activeMember, allFoods]);
+      }, [groupData.weeks, realWeekKey, activeMember, calGoal, protGoal, allFoods]);
 
-      // Group / Profile Actions
+      // Group, Meal, Status & Vote Actions
       const startSolo = () => {
         const name = starterName.trim(); if (!name) return notify('Enter your name first');
         const m = { id: uid(), name, calorieGoal: 1800, proteinGoal: 65, color: AVATAR_COLORS[0] };
@@ -551,9 +954,7 @@
           setGroupData(init); setActiveMemberId(activeMember?.id || members[0].id); setGroupCode(code); setCreateFamName('');
           window.history.replaceState({}, '', `${window.location.pathname}?group=${code}`);
           notify(`Group "${fam}" created! Share via WhatsApp.`);
-        } catch {
-          setSyncStatus('error'); setSyncError('Could not create group. Check Firestore & Anonymous Auth.');
-        }
+        } catch { setSyncStatus('error'); setSyncError('Could not create group. Check Firestore & Anonymous Auth.'); }
       };
 
       const joinGroup = async (raw, chosenName, existingId = null) => {
@@ -579,12 +980,10 @@
           setGroupCode(code); setActiveMemberId(targetId); setInviteCode(''); setJoinInput(''); setJoinUserName('');
           window.history.replaceState({}, '', `${window.location.pathname}?group=${code}`);
           setActiveTab('together'); notify(`Joined "${data.familyName || 'Family Group'}"!`);
-        } catch {
-          setSyncStatus('error'); notify('Error joining group. Check connection.');
-        }
+        } catch { setSyncStatus('error'); notify('Error joining group. Check connection.'); }
       };
 
-      const getInviteUrl = () => { const base = `${window.location.origin}${window.location.pathname}`; return groupCode ? `${base}?group=${groupCode}` : base; };
+      const getInviteUrl = () => `${window.location.origin}${window.location.pathname}${groupCode?`?group=${groupCode}`:''}`;
       const copyText = async (txt, msg) => { try { await navigator.clipboard.writeText(txt); notify(msg); } catch { window.prompt('Copy:', txt); } };
       const shareWA = () => {
         const u = getInviteUrl();
@@ -592,7 +991,27 @@
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
       };
 
-      // Meal, Favourite, History & Vote Actions
+      const setMealStatus = (mt, status) => {
+        if (!activeMember) return notify('Enter your name first!');
+        const label = status === 'out' ? `is eating out for ${selectedDay}'s ${mt}` : status === 'skip' ? `is skipping ${selectedDay}'s ${mt}` : `will eat ${selectedDay}'s ${mt} at home`;
+        commitUpdate(d => {
+          const day = ensureWeek(d, selectedWeekKey)[selectedDay];
+          day.statuses[mt][activeMember.id] = status;
+          return d;
+        }, label);
+        notify(`Status updated: ${STATUS_OPTIONS.find(x=>x.id===status)?.label}`);
+      };
+
+      const saveOutLog = (mt, log) => {
+        if (!activeMember) return;
+        commitUpdate(d => {
+          const day = ensureWeek(d, selectedWeekKey)[selectedDay];
+          day.outLogs[mt][activeMember.id] = { cal: log.cal, prot: log.prot, note: (log.note||'').trim() };
+          return d;
+        }, `logged outside ${mt} estimate for ${selectedDay}`);
+        notify('Eating out estimate saved!');
+      };
+
       const toggleFav = (foodId, name='') => {
         if (!foodId || String(foodId).startsWith('hist_')) return;
         let added = false;
@@ -607,8 +1026,40 @@
       const addDish = (mealType, food, qty=1, wk=selectedWeekKey, day=selectedDay) => {
         const m = resolveMacros(food, allFoods), mId = activeMember?.id;
         const entry = { entryId: uid(), foodId: food.id, name: food.name, serving: food.serving||'1 serving', ...m, defaultQty: qty, quantities: mId?{[mId]:qty}:{}, addedBy: activeMember?.name||'Family' };
-        commitUpdate(d => { ensureWeek(d, wk)[day][mealType].push(entry); return d; }, `added ${food.name} to ${day}'s ${mealType}`);
+        commitUpdate(d => {
+          const dayObj = ensureWeek(d, wk)[day];
+          dayObj[mealType].push(entry);
+          if (mId && dayObj.statuses[mealType][mId] === 'skip') dayObj.statuses[mealType][mId] = 'home';
+          return d;
+        }, `added ${food.name} to ${day}'s ${mealType}`);
         notify(`Added ${food.name} to ${day}'s ${mealType}!`);
+      };
+
+      const addCombo = (combo) => {
+        const mt = combo.meal || 'dinner', mId = activeMember?.id;
+        const entries = combo.items.map(it => {
+          const m = resolveMacros(it.food, allFoods);
+          return { entryId: uid(), foodId: it.food.id, name: it.food.name, serving: it.food.serving||'1 serving', ...m, defaultQty: it.qty||1, quantities: mId?{[mId]:it.qty||1}:{}, addedBy: activeMember?.name||'AI Chef' };
+        });
+        commitUpdate(d => {
+          const dayObj = ensureWeek(d, selectedWeekKey)[selectedDay];
+          dayObj[mt].push(...entries);
+          if (mId) dayObj.statuses[mt][mId] = 'home';
+          return d;
+        }, `added AI suggestion "${combo.comboName}" to ${selectedDay}'s ${mt}`);
+        notify(`Added combo to ${selectedDay}'s ${mt}!`);
+      };
+
+      const sendComboToVote = (combo) => {
+        if (!activeMember) return notify('Enter your name first to send to voting');
+        const sug = {
+          id: uid(), name: combo.comboName, meal: combo.meal||'dinner', ...combo.totals,
+          serving: 'Full combo', suggestedById: activeMember.id, suggestedByName: `${activeMember.name} (✨ AI)`,
+          suggestedByColor: activeMember.color||AVATAR_COLORS[0], createdAt: Date.now(),
+          voters: [{ id: activeMember.id, name: activeMember.name, color: activeMember.color||AVATAR_COLORS[0] }], finalized: false
+        };
+        commitUpdate(d => { d.votes = [sug, ...(d.votes||[])]; return d; }, `sent AI pick "${combo.comboName}" to voting`);
+        setActiveTab('together'); notify('Sent combo to Family Voting!');
       };
 
       const updateQty = (mt, eid, delta) => {
@@ -630,12 +1081,10 @@
         commitUpdate(d => {
           const list = ensureWeek(d, selectedWeekKey)[selectedDay][mt];
           const i = list.findIndex(x => x.entryId === dish.entryId);
-          if (i > -1) {
-            list[i] = { ...list[i], name: dish.name.trim()||list[i].name, serving: dish.serving.trim()||list[i].serving,
-              calories: Math.max(0,Number(dish.calories)||0), protein: Math.max(0,Number(dish.protein)||0),
-              carbs: Math.max(0,Number(dish.carbs)||0), fat: Math.max(0,Number(dish.fat)||0),
-              fibre: Math.max(0,Number(dish.fibre)||0), sugar: Math.max(0,Number(dish.sugar)||0) };
-          }
+          if (i > -1) list[i] = { ...list[i], name: dish.name.trim()||list[i].name, serving: dish.serving.trim()||list[i].serving,
+            calories: Math.max(0,Number(dish.calories)||0), protein: Math.max(0,Number(dish.protein)||0),
+            carbs: Math.max(0,Number(dish.carbs)||0), fat: Math.max(0,Number(dish.fat)||0),
+            fibre: Math.max(0,Number(dish.fibre)||0), sugar: Math.max(0,Number(dish.sugar)||0) };
           return d;
         }, `updated nutrition for ${dish.name}`);
         setEditingDish(null); notify('Nutrition updated!');
@@ -644,9 +1093,13 @@
       const copyPrevDay = (day) => {
         const i = DAYS.indexOf(day), sw = i===0 ? shiftWeek(selectedWeekKey,-1) : selectedWeekKey, pd = DAYS[(i+6)%7];
         const prev = groupData.weeks?.[sw]?.[pd];
-        if (!prev || (!prev.lunch?.length && !prev.dinner?.length)) return notify(`${pd} (${fmtDayDate(sw,(i+6)%7)}) has no meals to copy.`);
+        if (!prev || (!prev.lunch?.length && !prev.dinner?.length)) return notify(`${pd} has no meals to copy.`);
         const clone = arr => (arr||[]).map(x => ({ ...cleanDoc(x), entryId: uid() }));
-        commitUpdate(d => { ensureWeek(d, selectedWeekKey)[day] = { lunch: clone(prev.lunch), dinner: clone(prev.dinner) }; return d; }, `copied ${pd}'s meals to ${day}`);
+        commitUpdate(d => {
+          const dst = ensureWeek(d, selectedWeekKey)[day];
+          dst.lunch = clone(prev.lunch); dst.dinner = clone(prev.dinner);
+          return d;
+        }, `copied ${pd}'s meals to ${day}`);
         notify(`Copied ${pd} to ${day}!`);
       };
 
@@ -656,7 +1109,7 @@
         const clone = arr => (arr||[]).map(x => ({ ...cleanDoc(x), entryId: uid() }));
         commitUpdate(d => {
           const dst = ensureWeek(d, dstWk);
-          DAYS.forEach(day => { dst[day] = { lunch: clone(src[day]?.lunch), dinner: clone(src[day]?.dinner) }; });
+          DAYS.forEach(day => { dst[day].lunch = clone(src[day]?.lunch); dst[day].dinner = clone(src[day]?.dinner); });
           return d;
         }, `copied ${fmtWeekRange(srcWk)} to ${fmtWeekRange(dstWk)}`);
         setSelectedWeekKey(dstWk); notify(`Copied week ${fmtWeekRange(srcWk)}!`);
@@ -666,8 +1119,8 @@
         const p = groupData.weeks?.[srcWk]?.[srcDay]; if (!p) return;
         const today = getTodayName(), clone = arr => (arr||[]).map(x => ({ ...cleanDoc(x), entryId: uid() }));
         commitUpdate(d => {
-          const w = ensureWeek(d, realWeekKey);
-          w[today] = { lunch: [...w[today].lunch, ...clone(p.lunch)], dinner: [...w[today].dinner, ...clone(p.dinner)] };
+          const w = ensureWeek(d, realWeekKey)[today];
+          w.lunch = [...w.lunch, ...clone(p.lunch)]; w.dinner = [...w.dinner, ...clone(p.dinner)];
           return d;
         }, `re-added ${srcDay}'s meals to Today`);
         setSelectedWeekKey(realWeekKey); setSelectedDay(today); setActiveTab('planner');
@@ -725,26 +1178,14 @@
         notify(`Saved "${item.name}"!`);
       };
 
-      // Derived Nutrition Totals
-      const dayPlan = activeWeekPlan[selectedDay] || { lunch: [], dinner: [] };
-      const lunchT = useMemo(() => calcTotals(dayPlan.lunch, activeMember?.id), [dayPlan.lunch, activeMember, allFoods]);
-      const dinnerT = useMemo(() => calcTotals(dayPlan.dinner, activeMember?.id), [dayPlan.dinner, activeMember, allFoods]);
-      const dailyT = {
-        calories: lunchT.calories + dinnerT.calories, protein: round1(lunchT.protein + dinnerT.protein),
-        carbs: round1(lunchT.carbs + dinnerT.carbs), fat: round1(lunchT.fat + dinnerT.fat),
-        fibre: round1(lunchT.fibre + dinnerT.fibre), sugar: round1(lunchT.sugar + dinnerT.sugar)
-      };
-      const calGoal = activeMember?.calorieGoal || 1800, protGoal = activeMember?.proteinGoal || 65;
-      const remProt = Math.max(0, round1(protGoal - dailyT.protein));
       const weeklyStats = useMemo(() => DAYS.map(day => {
-        const l = calcTotals(activeWeekPlan[day]?.lunch, activeMember?.id), d = calcTotals(activeWeekPlan[day]?.dinner, activeMember?.id);
-        return { day, short: day.slice(0,3), calories: l.calories+d.calories, protein: round1(l.protein+d.protein), carbs: round1(l.carbs+d.carbs), fat: round1(l.fat+d.fat), fibre: round1(l.fibre+d.fibre), sugar: round1(l.sugar+d.sugar) };
-      }), [activeWeekPlan, activeMember, allFoods]);
+        const s = getDaySummary(activeWeekPlan[day] || createEmptyDay(), activeMember?.id, calGoal, protGoal);
+        return { day, short: day.slice(0,3), ...s.total };
+      }), [activeWeekPlan, activeMember, calGoal, protGoal, allFoods]);
 
       const activeChart = MACRO_FIELDS.find(m => m.key === chartMetric);
       const chartRef = chartMetric==='calories' ? calGoal : chartMetric==='protein' ? protGoal : MACRO_REFS[chartMetric];
       const maxChart = Math.max(chartRef, ...weeklyStats.map(s => s[chartMetric]), 1);
-
       const sortedVotes = useMemo(() => [...(groupData.votes||[])].sort((a,b) => (b.voters?.length||0) - (a.voters?.length||0)), [groupData.votes]);
       const topVotes = sortedVotes.length ? (sortedVotes[0].voters?.length||0) : 0;
       const isCurrentWk = selectedWeekKey === realWeekKey;
@@ -782,10 +1223,11 @@
       const NAV = [
         { id:'home', icon:'🏡', label:'Home' },
         { id:'planner', icon:'🍽️', label:'Meals' },
-        { id:'together', icon:'❤️', label:'Together' },
-        { id:'dashboard', icon:'📊', label:'Nutrition' },
-        { id:'weekly', icon:'📅', label:'Weekly' },
-        { id:'profiles', icon:'👤', label:'Profiles' }
+        { id:'ai', icon:'✨', label:'AI' },
+        { id:'together', icon:'❤️', label:'Vote' },
+        { id:'dashboard', icon:'📊', label:'Stats' },
+        { id:'weekly', icon:'📅', label:'Week' },
+        { id:'profiles', icon:'👤', label:'You' }
       ];
 
       return (
@@ -809,8 +1251,8 @@
                 ))}
               </nav>
               <div className="flex items-center gap-2">
-                <span className={`hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full ${syncStatus==='synced'?'bg-sage-100 text-sage-700':syncStatus==='error'?'bg-red-100 text-red-700':syncStatus==='saving'||syncStatus==='connecting'?'bg-softorange-100 text-softorange-600':'bg-gray-100 text-gray-600'}`}>
-                  {syncStatus==='synced'?`● Live • ${groupCode}`:syncStatus==='saving'||syncStatus==='connecting'?'Syncing...':syncStatus==='error'?'Sync Issue':'Solo Mode'}
+                <span className={`hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full ${syncStatus==='synced'?'bg-sage-100 text-sage-700':syncStatus==='error'?'bg-red-100 text-red-700':syncStatus==='saving'||syncStatus==='connecting'?'bg-softorange-100 text-softorange-600':'bg-gray-100 text-gray-600'}`}>
+                  {syncStatus==='synced'?`● Live • ${groupCode}`:syncStatus==='saving'||syncStatus==='connecting'?'Syncing...':syncStatus==='error'?'Sync Issue':'Solo'}
                 </span>
                 {groupData.members.length > 0 && (
                   <select value={activeMember?.id||''} onChange={e => setActiveMemberId(e.target.value)}
@@ -826,7 +1268,7 @@
             {syncError && <div className="bg-red-50 text-red-700 text-xs text-center py-1 px-4">⚠️ {syncError}</div>}
           </header>
 
-          {/* Notifications */}
+          {/* Notifications Drawer */}
           {showNotifs && (
             <div className="fixed inset-0 z-50 bg-black/30 flex justify-end" onClick={() => setShowNotifs(false)}>
               <div className="w-full max-w-sm bg-white h-full shadow-2xl p-5 flex flex-col" onClick={e => e.stopPropagation()}>
@@ -896,14 +1338,14 @@
               <div className="space-y-6 fade-in">
                 <section className="bg-gradient-to-br from-sage-500 to-sage-700 text-white rounded-3xl p-7 sm:p-10 shadow-lg">
                   <div className="max-w-2xl space-y-3">
-                    <span className="inline-block bg-white/15 px-3.5 py-1 rounded-full text-xs font-semibold">✨ {allFoods.length} Dishes • Auto-Saved Weekly Plans • Full Macros</span>
+                    <span className="inline-block bg-white/15 px-3.5 py-1 rounded-full text-xs font-semibold">✨ {allFoods.length} Dishes • AI Chef • Skip / Eating Out Tracker</span>
                     <h1 className="text-3xl sm:text-5xl font-bold">🥗 Family Food Planner</h1>
                     <p className="text-sage-100 text-lg sm:text-xl font-medium">Plan Together. Eat Better. Stay Healthy.</p>
-                    <p className="text-white/85 text-sm sm:text-base">Plan lunch & dinner together, save favourites to cook again, and track calories, protein, carbs, fat, fibre & sugar in real time.</p>
+                    <p className="text-white/85 text-sm sm:text-base">Plan lunch & dinner together, mark who's eating out or skipping so food isn't wasted, get AI suggestions for your mood & diet, and track full daily nutrition.</p>
                     <div className="flex flex-wrap gap-3 pt-3">
                       <button onClick={() => setActiveTab('planner')} className="bg-softorange-500 hover:bg-softorange-600 text-white font-semibold px-6 py-3 rounded-2xl shadow-md">🍽️ Plan Today's Meals</button>
-                      <button onClick={() => setActiveTab('together')} className="bg-white text-sage-700 hover:bg-cream font-semibold px-6 py-3 rounded-2xl shadow-md">👨‍👩‍👧‍👦 Plan Together</button>
-                      <button onClick={() => setActiveTab('dashboard')} className="bg-sage-600/80 border border-white/30 text-white font-semibold px-6 py-3 rounded-2xl">📊 Nutrition Dashboard</button>
+                      <button onClick={() => setActiveTab('ai')} className="bg-white text-sage-700 hover:bg-cream font-semibold px-6 py-3 rounded-2xl shadow-md">✨ Ask AI Chef</button>
+                      <button onClick={() => setActiveTab('together')} className="bg-sage-600/80 border border-white/30 text-white font-semibold px-6 py-3 rounded-2xl">👨‍👩‍👧‍👦 Plan Together</button>
                     </div>
                   </div>
                 </section>
@@ -911,7 +1353,7 @@
                 {!groupData.members.length && (
                   <section className="bg-white rounded-3xl p-6 shadow-sm border-2 border-sage-200 space-y-4">
                     <h2 className="text-2xl font-bold text-sage-700">👋 Welcome! Let's Get Started</h2>
-                    <input type="text" value={starterName} onChange={e => setStarterName(e.target.value)} placeholder="Your Name (e.g., Mom, Dad, Anirudh)" className="w-full max-w-md px-4 py-3 rounded-2xl border-2 border-sage-200" />
+                    <input type="text" value={starterName} onChange={e => setStarterName(e.target.value)} placeholder="Your Name (e.g., Mom, Dad)" className="w-full max-w-md px-4 py-3 rounded-2xl border-2 border-sage-200" />
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="p-4 rounded-2xl bg-sage-50 border border-sage-200 space-y-2.5">
                         <div className="font-bold text-sage-700">1. Create Family Group ❤️</div>
@@ -931,11 +1373,21 @@
                   </section>
                 )}
 
+                {activeMember && (
+                  <section className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-3">
+                    <h3 className="font-bold text-gray-800">🏠 Are you eating at home today ({selectedDay})?</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <MealStatusPanel dayObj={dayPlan} mealType="lunch" members={groupData.members} activeMember={activeMember} onSetStatus={setMealStatus} onSaveOutLog={saveOutLog} />
+                      <MealStatusPanel dayObj={dayPlan} mealType="dinner" members={groupData.members} activeMember={activeMember} onSetStatus={setMealStatus} onSaveOutLog={saveOutLog} />
+                    </div>
+                  </section>
+                )}
+
                 <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-1.5">
                     <div className="text-xs font-semibold text-gray-500 uppercase">Today ({selectedDay})</div>
-                    <div className="text-2xl font-bold">🔥 {dailyT.calories} kcal</div>
-                    <MacroRow compact {...dailyT} />
+                    <div className="text-2xl font-bold">{daySummary.activeMeals===0?'Eating Out / Fasting':`🔥 ${daySummary.total.calories} kcal`}</div>
+                    <MacroRow compact {...daySummary.total} />
                   </div>
                   <div className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100">
                     <div className="text-xs font-semibold text-gray-500 uppercase">Family & History</div>
@@ -950,16 +1402,6 @@
                     </div>
                   </div>
                 </section>
-
-                <section className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-3">
-                  <div className="flex justify-between items-center"><h3 className="font-bold">🔥 Smart Meal Recommendations</h3><button onClick={() => setActiveTab('planner')} className="text-xs font-semibold text-sage-600 hover:underline">Open Planner →</button></div>
-                  <div className="flex flex-wrap gap-2">
-                    {SMART_FILTERS.map(sf => (
-                      <button key={sf.id} onClick={() => { setSmartFilter(sf.id); setActiveTab('planner'); }}
-                        className="px-4 py-2 rounded-2xl bg-cream hover:bg-sage-500 hover:text-white border border-sage-200 text-sm font-semibold transition">{sf.label}</button>
-                    ))}
-                  </div>
-                </section>
               </div>
             )}
 
@@ -970,30 +1412,46 @@
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h2 className="text-2xl font-bold text-sage-700">🍽️ Meal Planner</h2>
-                      <p className="text-xs text-gray-500">Values are approximate homemade estimates—tap ✏️ to edit any dish.</p>
+                      <p className="text-xs text-gray-500">Values are approximate homemade estimates—tap ✏️ to edit or toggle At Home / Out / Skip per meal.</p>
                     </div>
-                    <button onClick={() => copyWeekTo(prevWkKey, selectedWeekKey)} className="px-3.5 py-2 rounded-xl bg-softorange-50 border border-softorange-100 text-softorange-600 text-xs font-bold hover:bg-softorange-100">
-                      📋 Copy Last Week ({fmtWeekRange(prevWkKey)})
-                    </button>
+                    <div className="flex flex-wrap gap-2">
+                      <button onClick={() => setActiveTab('ai')} className="px-3.5 py-2 rounded-xl bg-sage-500 text-white text-xs font-bold">✨ Ask AI Chef</button>
+                      <button onClick={() => copyWeekTo(prevWkKey, selectedWeekKey)} className="px-3.5 py-2 rounded-xl bg-softorange-50 border border-softorange-100 text-softorange-600 text-xs font-bold">📋 Copy Last Week</button>
+                    </div>
                   </div>
                   <WeekSwitcher />
                   <DayPills />
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-                    <div className="bg-cream rounded-2xl p-3 space-y-1"><div className="text-[11px] font-semibold text-gray-500">☀️ Lunch Total</div><MacroRow compact {...lunchT} /></div>
-                    <div className="bg-cream rounded-2xl p-3 space-y-1"><div className="text-[11px] font-semibold text-gray-500">🌙 Dinner Total</div><MacroRow compact {...dinnerT} /></div>
-                    <div className="bg-sage-50 rounded-2xl p-3 space-y-1 border border-sage-200"><div className="text-[11px] font-bold text-sage-700">🎯 Daily Total {activeMember?`(${activeMember.name})`:''}</div><MacroRow compact {...dailyT} /></div>
+                    <div className="bg-cream rounded-2xl p-3 space-y-1">
+                      <div className="text-[11px] font-semibold text-gray-500">☀️ Lunch ({daySummary.lunch.status==='home'?'At Home':daySummary.lunch.status==='out'?'Eating Out':'Skipped'})</div>
+                      <MacroRow compact {...daySummary.lunch} />
+                    </div>
+                    <div className="bg-cream rounded-2xl p-3 space-y-1">
+                      <div className="text-[11px] font-semibold text-gray-500">🌙 Dinner ({daySummary.dinner.status==='home'?'At Home':daySummary.dinner.status==='out'?'Eating Out':'Skipped'})</div>
+                      <MacroRow compact {...daySummary.dinner} />
+                    </div>
+                    <div className="bg-sage-50 rounded-2xl p-3 space-y-1 border border-sage-200">
+                      <div className="text-[11px] font-bold text-sage-700">🎯 Daily Total {activeMember?`(${activeMember.name})`:''}{daySummary.activeMeals===1?' • 1-meal target':daySummary.activeMeals===0?' • Paused':''}</div>
+                      <MacroRow compact {...daySummary.total} />
+                    </div>
                   </div>
                 </div>
 
-                {/* Lunch & Dinner Sections */}
+                {/* Lunch & Dinner Cards with Per-Member Status Toggles */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {[{k:'lunch',t:'☀️ Lunch Planner',a:'sage',tot:lunchT,items:dayPlan.lunch},{k:'dinner',t:'🌙 Dinner Planner',a:'orange',tot:dinnerT,items:dayPlan.dinner}].map(sec => (
+                  {[{k:'lunch',t:'☀️ Lunch Planner',a:'sage',tot:lunchHomeT,eff:daySummary.lunch,items:dayPlan.lunch},{k:'dinner',t:'🌙 Dinner Planner',a:'orange',tot:dinnerHomeT,eff:daySummary.dinner,items:dayPlan.dinner}].map(sec => (
                     <div key={sec.k} className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-4">
                       <div className="flex items-center justify-between flex-wrap gap-2">
                         <h3 className="text-xl font-bold">{sec.t}</h3>
-                        <span className="text-xs font-bold px-3 py-1 rounded-full bg-cream border border-sage-100">{sec.tot.calories} kcal • P {sec.tot.protein}g</span>
+                        <span className="text-xs font-bold px-3 py-1 rounded-full bg-cream border border-sage-100">
+                          {sec.eff.status==='home' ? `${sec.tot.calories} kcal • P ${sec.tot.protein}g` : sec.eff.status==='out' ? '🍽️ Eating Out' : '⏭️ Skipping'}
+                        </span>
                       </div>
+
+                      <MealStatusPanel dayObj={dayPlan} mealType={sec.k} members={groupData.members} activeMember={activeMember} onSetStatus={setMealStatus} onSaveOutLog={saveOutLog} />
+
                       <FoodPicker foods={allFoods} favouriteIds={favouriteIds} onToggleFav={toggleFav} onAdd={(food,q)=>addDish(sec.k,food,q)} accent={sec.a} />
+
                       <div className="space-y-3">
                         {!sec.items.length ? (
                           <div className="text-center py-7 bg-cream rounded-2xl border border-dashed border-sage-200 text-sm text-gray-500">No dishes yet for {selectedDay}'s {sec.k}.</div>
@@ -1001,16 +1459,17 @@
                           const q = getQty(dish, activeMember?.id), m = resolveMacros(dish, allFoods);
                           const scaled = { calories:m.calories*q, protein:m.protein*q, carbs:m.carbs*q, fat:m.fat*q, fibre:m.fibre*q, sugar:m.sugar*q };
                           const fav = favouriteIds.includes(dish.foodId);
+                          const excluded = sec.eff.status !== 'home';
                           return (
-                            <div key={dish.entryId} className="p-4 rounded-2xl bg-cream border border-sage-100 space-y-2.5">
+                            <div key={dish.entryId} className={`p-4 rounded-2xl bg-cream border border-sage-100 space-y-2.5 ${excluded?'opacity-60':''}`}>
                               <div className="flex items-start justify-between gap-2">
                                 <div>
-                                  <div className="font-bold text-gray-800">{dish.name}</div>
+                                  <div className="font-bold text-gray-800">{dish.name} {excluded && <span className="text-[10px] font-semibold bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full ml-1">Excluded for you</span>}</div>
                                   <div className="text-[11px] text-gray-500">{dish.serving} / serving{dish.addedBy?` • by ${dish.addedBy}`:''}</div>
                                 </div>
                                 <div className="flex items-center gap-1 shrink-0">
                                   {dish.foodId && !String(dish.foodId).startsWith('vote_') && (
-                                    <button onClick={() => toggleFav(dish.foodId, dish.name)} className="p-1.5 rounded-xl bg-white border border-gray-200 text-sm" title="Favourite">{fav?'❤️':'🤍'}</button>
+                                    <button onClick={() => toggleFav(dish.foodId, dish.name)} className="p-1.5 rounded-xl bg-white border border-gray-200 text-sm">{fav?'❤️':'🤍'}</button>
                                   )}
                                   <button onClick={() => setEditingDish({ mt:sec.k, dish:{...dish,...m} })} className="px-2 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-semibold">✏️</button>
                                   <button onClick={() => removeDish(sec.k, dish.entryId, dish.name)} className="px-2 py-1.5 rounded-xl bg-white border border-gray-200 text-red-600 text-xs">🗑️</button>
@@ -1034,7 +1493,7 @@
                   ))}
                 </div>
 
-                {/* 6. Favourite Foods & Cook Again ❤️ */}
+                {/* Favourites & Cook Again */}
                 <section className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-xl font-bold text-gray-800">❤️ Favourite Foods & Cook Again</h3>
@@ -1044,39 +1503,29 @@
                     </div>
                   </div>
                   {favTab === 'cook-again' ? (
-                    !cookAgainItems.length ? (
-                      <p className="text-sm text-gray-500 bg-cream rounded-2xl p-6 text-center border border-dashed border-sage-200">Once you plan meals, dishes cooked in previous days and weeks appear here for one-tap reuse.</p>
-                    ) : (
+                    !cookAgainItems.length ? <p className="text-sm text-gray-500 bg-cream rounded-2xl p-6 text-center border border-dashed border-sage-200">Planned dishes appear here across weeks for one-tap reuse.</p> : (
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         {cookAgainItems.slice(0,9).map(it => (
                           <div key={it.key} className="p-3.5 rounded-2xl bg-cream border border-sage-100 space-y-2 flex flex-col justify-between">
                             <div>
-                              <div className="flex justify-between gap-2 items-start">
-                                <span className="font-bold text-sm">{it.name}</span>
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-gray-600 shrink-0">{it.count}× • {it.lastLabel}</span>
-                              </div>
+                              <div className="flex justify-between gap-2 items-start"><span className="font-bold text-sm">{it.name}</span><span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-gray-600 shrink-0">{it.count}× • {it.lastLabel}</span></div>
                               <div className="mt-1.5"><MacroRow compact {...it} /></div>
                             </div>
                             <div className="flex gap-1.5 pt-1">
-                              <button onClick={() => addDish('lunch', { ...it, id: it.foodId || 'hist_'+it.key }, 1)} className="flex-1 bg-sage-500 text-white text-xs font-semibold py-2 rounded-xl">Cook Again: Lunch</button>
-                              <button onClick={() => addDish('dinner', { ...it, id: it.foodId || 'hist_'+it.key }, 1)} className="flex-1 bg-softorange-500 text-white text-xs font-semibold py-2 rounded-xl">Dinner</button>
+                              <button onClick={() => addDish('lunch', { ...it, id: it.foodId || 'hist_'+it.key }, 1)} className="flex-1 bg-sage-500 text-white text-xs font-semibold py-2 rounded-xl">+ Lunch</button>
+                              <button onClick={() => addDish('dinner', { ...it, id: it.foodId || 'hist_'+it.key }, 1)} className="flex-1 bg-softorange-500 text-white text-xs font-semibold py-2 rounded-xl">+ Dinner</button>
                             </div>
                           </div>
                         ))}
                       </div>
                     )
                   ) : (
-                    !savedFavFoods.length ? (
-                      <p className="text-sm text-gray-500 bg-cream rounded-2xl p-6 text-center border border-dashed border-sage-200">Tap 🤍 beside any dish in the dropdown or planner to save it here.</p>
-                    ) : (
+                    !savedFavFoods.length ? <p className="text-sm text-gray-500 bg-cream rounded-2xl p-6 text-center border border-dashed border-sage-200">Tap 🤍 beside any dish to save it here.</p> : (
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         {savedFavFoods.map(f => (
                           <div key={f.id} className="p-3.5 rounded-2xl bg-cream border border-sage-100 space-y-2 flex flex-col justify-between">
                             <div>
-                              <div className="flex justify-between items-center">
-                                <span className="font-bold text-sm">{f.name}</span>
-                                <button onClick={() => toggleFav(f.id, f.name)} className="text-base">❤️</button>
-                              </div>
+                              <div className="flex justify-between items-center"><span className="font-bold text-sm">{f.name}</span><button onClick={() => toggleFav(f.id, f.name)}>❤️</button></div>
                               <div className="text-[11px] text-gray-500 mb-1">{f.serving}</div>
                               <MacroRow compact {...f} />
                             </div>
@@ -1091,47 +1540,36 @@
                   )}
                 </section>
 
-                {/* 7. Smart Meal Recommendations */}
+                {/* Smart Recommendations */}
                 <section className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-4">
-                  <div>
-                    <h3 className="text-xl font-bold text-gray-800">🔥 Smart Meal Recommendations</h3>
-                    <p className="text-xs text-gray-500">{SMART_FILTERS.find(x=>x.id===smartFilter)?.desc}</p>
+                  <div className="flex justify-between items-center flex-wrap gap-2">
+                    <div><h3 className="text-xl font-bold text-gray-800">🔥 Smart Meal Recommendations</h3><p className="text-xs text-gray-500">{SMART_FILTERS.find(x=>x.id===smartFilter)?.desc}</p></div>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {SMART_FILTERS.map(sf => (
                       <button key={sf.id} onClick={() => setSmartFilter(sf.id)}
-                        className={`px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold border transition ${smartFilter===sf.id?'bg-sage-500 text-white border-sage-500 shadow-sm':'bg-cream text-gray-700 border-sage-200 hover:bg-sage-50'}`}>
-                        {sf.label}
-                      </button>
+                        className={`px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold border transition ${smartFilter===sf.id?'bg-sage-500 text-white border-sage-500 shadow-sm':'bg-cream text-gray-700 border-sage-200 hover:bg-sage-50'}`}>{sf.label}</button>
                     ))}
                   </div>
                   {!recommendedFoods.length ? (
-                    <p className="text-sm text-gray-500 bg-cream rounded-2xl p-5 text-center">No family favourites saved yet—tap 🤍 on dishes or plan meals to populate this list.</p>
+                    <p className="text-sm text-gray-500 bg-cream rounded-2xl p-5 text-center">No family favourites yet—tap 🤍 on any dish to build this list.</p>
                   ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
-                      {recommendedFoods.slice(0,12).map(f => {
-                        const fav = favouriteIds.includes(f.id);
-                        return (
-                          <div key={f.id} className="p-3.5 rounded-2xl bg-cream border border-sage-100 space-y-2 flex flex-col justify-between">
-                            <div>
-                              <div className="flex justify-between gap-2 items-start">
-                                <div>
-                                  <div className="font-bold text-sm text-gray-800">{f.name} {f.isQuick?'⚡':''}</div>
-                                  <div className="text-[11px] text-gray-500">{f.serving}{f.cookCount?` • Cooked ${f.cookCount}×`:''}</div>
-                                </div>
-                                {!String(f.id).startsWith('hist_') && (
-                                  <button onClick={() => toggleFav(f.id, f.name)} className="text-base">{fav?'❤️':'🤍'}</button>
-                                )}
-                              </div>
-                              <div className="mt-1.5"><MacroRow compact {...f} /></div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[400px] overflow-y-auto pr-1">
+                      {recommendedFoods.slice(0,12).map(f => (
+                        <div key={f.id} className="p-3.5 rounded-2xl bg-cream border border-sage-100 space-y-2 flex flex-col justify-between">
+                          <div>
+                            <div className="flex justify-between gap-2 items-start">
+                              <div><div className="font-bold text-sm">{f.name} {f.isQuick?'⚡':''}</div><div className="text-[11px] text-gray-500">{f.serving}</div></div>
+                              {!String(f.id).startsWith('hist_') && <button onClick={() => toggleFav(f.id, f.name)}>{favouriteIds.includes(f.id)?'❤️':'🤍'}</button>}
                             </div>
-                            <div className="flex gap-1.5 pt-1">
-                              <button onClick={() => addDish('lunch', f, 1)} className="flex-1 bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold py-2 rounded-xl">+ Lunch</button>
-                              <button onClick={() => addDish('dinner', f, 1)} className="flex-1 bg-softorange-500 hover:bg-softorange-600 text-white text-xs font-semibold py-2 rounded-xl">+ Dinner</button>
-                            </div>
+                            <div className="mt-1.5"><MacroRow compact {...f} /></div>
                           </div>
-                        );
-                      })}
+                          <div className="flex gap-1.5 pt-1">
+                            <button onClick={() => addDish('lunch', f, 1)} className="flex-1 bg-sage-500 text-white text-xs font-semibold py-2 rounded-xl">+ Lunch</button>
+                            <button onClick={() => addDish('dinner', f, 1)} className="flex-1 bg-softorange-500 text-white text-xs font-semibold py-2 rounded-xl">+ Dinner</button>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   )}
                 </section>
@@ -1161,6 +1599,124 @@
                       ))}
                     </div>
                   )}
+                </section>
+              </div>
+            )}
+
+            {/* ✨ AI CHEF TAB */}
+            {activeTab === 'ai' && (
+              <div className="space-y-6 fade-in">
+                <section className="bg-gradient-to-br from-sage-600 to-emerald-700 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-2">
+                  <div className="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold">
+                    {geminiKey ? '✨ Live Gemini AI Connected (Local Key)' : '🤖 Built-In Smart AI Engine • Free & Instant'}
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-bold">✨ AI Meal Chef</h2>
+                  <p className="text-white/90 text-sm">
+                    Pick your mood, diet, or describe what you feel like eating. I'll build balanced Indian meal combos matched to {activeMember ? `${activeMember.name}'s` : 'your'} remaining target for <b>{selectedDay}</b> ({remCal} kcal, {remProt}g protein left).
+                  </p>
+                </section>
+
+                {/* Mood, Diet, Meal Slot & Free-Text Controls */}
+                <section className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-gray-500 uppercase">Suggest For</span>
+                    <div className="flex bg-cream p-1 rounded-xl border border-sage-200">
+                      {[{id:'lunch',l:'☀️ Lunch'},{id:'dinner',l:'🌙 Dinner'},{id:'both',l:'🔄 Full Day'}].map(s => (
+                        <button key={s.id} onClick={() => { setAiSlot(s.id); setAiLiveResults(null); }}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-bold ${aiSlot===s.id?'bg-sage-500 text-white':'text-gray-600'}`}>{s.l}</button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-bold text-gray-500 uppercase">1. How Are You Feeling? (Mood)</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {AI_MOODS.map(m => (
+                        <button key={m.id} onClick={() => { setAiMood(m.id); setAiLiveResults(null); }}
+                          className={`px-3.5 py-2 rounded-2xl text-xs font-semibold border transition ${aiMood===m.id?'bg-softorange-500 text-white border-softorange-500 shadow-sm':'bg-cream text-gray-700 border-sage-200 hover:bg-softorange-50'}`}>{m.label}</button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-bold text-gray-500 uppercase">2. Diet / Nutrition Goal</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {AI_DIETS.map(dt => (
+                        <button key={dt.id} onClick={() => { setAiDiet(dt.id); setAiLiveResults(null); }}
+                          className={`px-3.5 py-2 rounded-2xl text-xs font-semibold border transition ${aiDiet===dt.id?'bg-sage-500 text-white border-sage-500 shadow-sm':'bg-cream text-gray-700 border-sage-200 hover:bg-sage-50'}`}>{dt.label}</button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="text-xs font-bold text-gray-500 uppercase">3. Or Tell AI Chef What You Want</div>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <input type="text" value={aiPrompt} onChange={e => { setAiPrompt(e.target.value); setAiLiveResults(null); }}
+                        onKeyDown={e => { if (e.key === 'Enter') runLiveGeminiAI(); }}
+                        placeholder="e.g., Had a heavy lunch, want quick light veg dinner with protein..."
+                        className="flex-1 px-4 py-3 rounded-2xl border-2 border-sage-200 focus:outline-none focus:border-sage-500 text-sm" />
+                      <button onClick={runLiveGeminiAI} disabled={aiLoading}
+                        className="bg-sage-500 hover:bg-sage-600 text-white font-semibold px-5 py-3 rounded-2xl text-sm shrink-0 disabled:opacity-60">
+                        {aiLoading ? 'Thinking...' : geminiKey ? '✨ Ask Gemini AI' : '🔄 Refresh Ideas'}
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {AI_PROMPTS.map(p => (
+                        <button key={p} onClick={() => { setAiPrompt(p); setAiLiveResults(null); }}
+                          className="text-[11px] px-2.5 py-1 rounded-full bg-cream border border-sage-200 text-gray-600 hover:bg-sage-50">“{p}”</button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Optional Bring-Your-Own Gemini API Key (Stored ONLY in this browser) */}
+                  <div className="pt-2 border-t border-gray-100">
+                    <button onClick={() => setAiShowKeyBox(v=>!v)} className="text-xs font-semibold text-gray-500 hover:text-sage-700">
+                      {aiShowKeyBox ? '▾ Hide Live AI Settings' : '▸ Optional: Connect Your Own Gemini API Key (Private to This Browser)'}
+                    </button>
+                    {aiShowKeyBox && (
+                      <div className="mt-2.5 p-3.5 rounded-2xl bg-cream border border-sage-200 space-y-2 text-xs text-gray-600">
+                        <p>The built-in engine works free without any key. For live LLM replies, paste a personal Gemini API key—it saves only in your browser and never gets uploaded to GitHub or Firestore.</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          <input type="password" placeholder="Paste Gemini API key" value={geminiKey} onChange={e=>setGeminiKey(e.target.value)} className="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-sage-200" />
+                          <input type="text" placeholder="Model (e.g., gemini-2.5-flash)" value={geminiModel} onChange={e=>setGeminiModel(e.target.value)} className="px-3 py-2 rounded-xl bg-white border border-sage-200" />
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-[11px] text-gray-400">Check Google AI Studio if you need the latest model name.</span>
+                          {geminiKey && <button onClick={() => { setGeminiKey(''); setAiLiveResults(null); notify('Removed local API key.'); }} className="text-red-500 font-bold">Clear Key</button>}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </section>
+
+                {/* Suggested Complete Combos */}
+                <section className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <h3 className="text-lg font-bold text-gray-800">🍽️ Suggested Meal Combos for {selectedDay}</h3>
+                    <button onClick={() => { setAiLiveResults(null); setAiSeed(s=>s+1); }} className="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-sage-200 text-sage-700 hover:bg-sage-50">🎲 Shuffle</button>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {aiDisplayed.map(combo => (
+                      <div key={combo.id} className="bg-white rounded-3xl p-5 shadow-sm border-2 border-sage-100 flex flex-col justify-between gap-3">
+                        <div className="space-y-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700">{combo.badge}</span>
+                            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-softorange-50 text-softorange-600">{combo.meal==='lunch'?'☀️ Lunch':'🌙 Dinner'}</span>
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-lg text-gray-800">{combo.title}</h4>
+                            <p className="text-sm font-semibold text-sage-700 mt-0.5">{combo.comboName}</p>
+                          </div>
+                          <p className="text-xs text-gray-500 bg-cream rounded-xl p-2.5">💡 {combo.reason}</p>
+                          <MacroRow compact {...combo.totals} />
+                        </div>
+                        <div className="flex gap-2 pt-1">
+                          <button onClick={() => addCombo(combo)} className="flex-1 bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold py-2.5 rounded-xl">➕ Add to {combo.meal==='lunch'?'Lunch':'Dinner'}</button>
+                          <button onClick={() => sendComboToVote(combo)} className="px-3 bg-softorange-50 border border-softorange-100 text-softorange-600 text-xs font-bold py-2.5 rounded-xl">🗳️ Vote</button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </section>
               </div>
             )}
@@ -1203,10 +1759,7 @@
 
                 <section className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-4">
                   <div className="flex flex-wrap justify-between items-center gap-2">
-                    <div>
-                      <h3 className="text-xl font-bold">🗳️ Family Food Voting</h3>
-                      <p className="text-xs text-gray-500">See who suggested & voted for every dish, then finalize into {selectedDay}'s menu.</p>
-                    </div>
+                    <div><h3 className="text-xl font-bold">🗳️ Family Food Voting</h3><p className="text-xs text-gray-500">See who suggested & voted for every dish, then finalize into {selectedDay}'s menu.</p></div>
                     <div className="flex bg-cream p-1 rounded-xl border border-sage-200">
                       <button onClick={() => setVoteMeal('lunch')} className={`px-3 py-1.5 rounded-lg text-xs font-bold ${voteMeal==='lunch'?'bg-sage-500 text-white':'text-gray-600'}`}>☀️ Lunch</button>
                       <button onClick={() => setVoteMeal('dinner')} className={`px-3 py-1.5 rounded-lg text-xs font-bold ${voteMeal==='dinner'?'bg-softorange-500 text-white':'text-gray-600'}`}>🌙 Dinner</button>
@@ -1228,9 +1781,7 @@
                     <button onClick={() => suggestDish(voteSearch)} disabled={!voteSearch.trim()} className="bg-sage-500 disabled:opacity-40 text-white font-semibold px-6 py-3 rounded-2xl">➕ Suggest</button>
                   </div>
 
-                  {!sortedVotes.length ? (
-                    <div className="text-center py-8 bg-cream rounded-2xl border border-dashed border-sage-200 text-sm text-gray-500">No suggestions yet!</div>
-                  ) : (
+                  {!sortedVotes.length ? <div className="text-center py-8 bg-cream rounded-2xl border border-dashed border-sage-200 text-sm text-gray-500">No suggestions yet!</div> : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {sortedVotes.map(item => {
                         const voters = item.voters||[], voted = activeMember && voters.some(v=>v.id===activeMember.id), isTop = topVotes>0 && voters.length===topVotes;
@@ -1295,20 +1846,27 @@
                   </div>
                   <WeekSwitcher />
                   <DayPills />
+                  {daySummary.activeMeals < 2 && (
+                    <div className={`p-3 rounded-2xl text-xs font-semibold border ${daySummary.activeMeals===0?'bg-gray-100 text-gray-700 border-gray-200':'bg-softorange-50 text-softorange-600 border-softorange-100'}`}>
+                      {daySummary.activeMeals === 0
+                        ? '🍽️ Both meals marked Eating Out / Skipping (no estimate logged). Daily goal tracking is paused so your progress doesn’t look incomplete.'
+                        : `ℹ️ Adjusted Goal: 1 meal excluded (${daySummary.lunch.status!=='home'?'Lunch':'Dinner'} marked ${daySummary.lunch.status!=='home'?daySummary.lunch.status:daySummary.dinner.status}). Comparing against half-day target (${daySummary.adjCalGoal} kcal, ${daySummary.adjProtGoal}g protein).`}
+                    </div>
+                  )}
                 </div>
 
-                {/* 6 Full Nutrient Cards + Remaining Protein */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                   {MACRO_FIELDS.map(mf => {
-                    const goal = mf.key==='calories' ? calGoal : mf.key==='protein' ? protGoal : MACRO_REFS[mf.key];
-                    const val = dailyT[mf.key];
-                    const pct = Math.min(100, Math.round((val / goal) * 100));
+                    const baseGoal = mf.key==='calories' ? calGoal : mf.key==='protein' ? protGoal : MACRO_REFS[mf.key];
+                    const goal = daySummary.activeMeals===0 ? 0 : daySummary.activeMeals===1 ? round1(baseGoal/2) : baseGoal;
+                    const val = daySummary.total[mf.key];
+                    const pct = goal ? Math.min(100, Math.round((val / goal) * 100)) : 0;
                     return (
                       <div key={mf.key} className="bg-white rounded-3xl p-4 shadow-sm border border-sage-100 space-y-2">
                         <div className="text-[11px] font-semibold text-gray-500">{mf.label}</div>
                         <div className="text-xl font-bold text-gray-800">{val}{mf.unit}</div>
-                        <div className="h-2 bg-cream rounded-full overflow-hidden"><div className={`h-full ${mf.bar} rounded-full progress-bar`} style={{width:`${pct}%`}} /></div>
-                        <div className="text-[10px] text-gray-400">{mf.key==='calories'||mf.key==='protein'?'Goal':'Ref'}: {goal}{mf.unit} ({pct}%)</div>
+                        <div className="h-2 bg-cream rounded-full overflow-hidden"><div className={`h-full ${mf.bar} rounded-full progress-bar`} style={{width:`${goal?pct:100}%`, opacity:goal?1:0.2}} /></div>
+                        <div className="text-[10px] text-gray-400">{goal ? `${mf.key==='calories'||mf.key==='protein'?'Target':'Ref'}: ${goal}${mf.unit} (${pct}%)` : 'Paused today'}</div>
                       </div>
                     );
                   })}
@@ -1317,20 +1875,19 @@
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100">
                     <div className="text-xs font-semibold text-gray-500">🎯 Daily Protein Remaining</div>
-                    <div className="text-2xl font-bold text-sage-700 mt-1">{remProt===0?'Goal Reached! 🎉':`${remProt}g remaining`}</div>
-                    <div className="text-xs text-gray-400 mt-1">{dailyT.protein}g / {protGoal}g</div>
+                    <div className="text-2xl font-bold text-sage-700 mt-1">{daySummary.activeMeals===0?'Paused (Out/Skip)':remProt===0?'Goal Reached! 🎉':`${remProt}g remaining`}</div>
+                    <div className="text-xs text-gray-400 mt-1">{daySummary.total.protein}g / {daySummary.adjProtGoal}g</div>
                   </div>
                   <div className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-1.5">
-                    <div className="text-xs font-semibold text-gray-500">☀️ Lunch Breakdown</div>
-                    <MacroRow compact {...lunchT} />
+                    <div className="text-xs font-semibold text-gray-500">☀️ Lunch ({STATUS_OPTIONS.find(x=>x.id===daySummary.lunch.status)?.label})</div>
+                    <MacroRow compact {...daySummary.lunch} />
                   </div>
                   <div className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-1.5">
-                    <div className="text-xs font-semibold text-gray-500">🌙 Dinner Breakdown</div>
-                    <MacroRow compact {...dinnerT} />
+                    <div className="text-xs font-semibold text-gray-500">🌙 Dinner ({STATUS_OPTIONS.find(x=>x.id===daySummary.dinner.status)?.label})</div>
+                    <MacroRow compact {...daySummary.dinner} />
                   </div>
                 </div>
 
-                {/* Interactive Weekly Nutrient Chart */}
                 <div className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-bold text-gray-800">📈 Weekly {activeChart.label} ({fmtWeekRange(selectedWeekKey)})</h3>
@@ -1356,15 +1913,12 @@
               </div>
             )}
 
-            {/* WEEKLY CALENDAR & SAVED WEEKS HISTORY */}
+            {/* WEEKLY CALENDAR & HISTORY */}
             {activeTab === 'weekly' && (
               <div className="space-y-6 fade-in">
                 <div className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-3">
                   <div className="flex flex-wrap justify-between items-center gap-2">
-                    <div>
-                      <h2 className="text-2xl font-bold text-sage-700">📅 Weekly Meal Calendar</h2>
-                      <p className="text-xs text-gray-500">Every week saves automatically and shifts to a fresh week every Monday.</p>
-                    </div>
+                    <div><h2 className="text-2xl font-bold text-sage-700">📅 Weekly Meal Calendar</h2><p className="text-xs text-gray-500">Auto-saves every week & shifts to a fresh week every Monday.</p></div>
                     <button onClick={() => copyWeekTo(prevWkKey, selectedWeekKey)} className="px-3.5 py-2 rounded-xl bg-softorange-50 border border-softorange-100 text-softorange-600 text-xs font-bold">📋 Copy Last Week</button>
                   </div>
                   <WeekSwitcher />
@@ -1372,9 +1926,10 @@
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {DAYS.map((day, idx) => {
-                    const p = activeWeekPlan[day] || { lunch:[], dinner:[] };
-                    const l = calcTotals(p.lunch, activeMember?.id), dn = calcTotals(p.dinner, activeMember?.id);
-                    const tot = { calories:l.calories+dn.calories, protein:round1(l.protein+dn.protein), carbs:round1(l.carbs+dn.carbs), fat:round1(l.fat+dn.fat), fibre:round1(l.fibre+dn.fibre), sugar:round1(l.sugar+dn.sugar) };
+                    const p = activeWeekPlan[day] || createEmptyDay();
+                    const s = getDaySummary(p, activeMember?.id, calGoal, protGoal);
+                    const lHome = groupData.members.filter(m => getMealStatus(p,'lunch',m.id)==='home').length;
+                    const dHome = groupData.members.filter(m => getMealStatus(p,'dinner',m.id)==='home').length;
                     const isToday = isCurrentWk && day === getTodayName();
                     const hasAny = p.lunch.length + p.dinner.length > 0;
                     return (
@@ -1383,9 +1938,15 @@
                           <div className="flex justify-between items-center">
                             <h3 className="font-bold text-base">{day} <span className="text-xs font-normal text-gray-400">{fmtDayDate(selectedWeekKey, idx)}</span> {isToday && <span className="text-[10px] bg-sage-100 text-sage-700 px-2 py-0.5 rounded-full ml-1">Today</span>}</h3>
                           </div>
-                          {hasAny && <MacroRow compact {...tot} />}
-                          <div className="p-2.5 rounded-2xl bg-cream text-xs"><b className="text-gray-500">☀️ Lunch:</b> {p.lunch.length?p.lunch.map(x=>x.name).join(', '):<span className="text-gray-400">Not planned</span>}</div>
-                          <div className="p-2.5 rounded-2xl bg-cream text-xs"><b className="text-gray-500">🌙 Dinner:</b> {p.dinner.length?p.dinner.map(x=>x.name).join(', '):<span className="text-gray-400">Not planned</span>}</div>
+                          {(hasAny || s.total.calories > 0) && <MacroRow compact {...s.total} />}
+                          <div className="p-2.5 rounded-2xl bg-cream text-xs">
+                            <div className="flex justify-between"><b className="text-gray-500">☀️ Lunch</b>{groupData.members.length>0 && <span className="text-[10px] text-sage-700 font-semibold">{lHome}/{groupData.members.length} home</span>}</div>
+                            <div className="mt-0.5">{p.lunch.length?p.lunch.map(x=>x.name).join(', '):<span className="text-gray-400">Not planned</span>}</div>
+                          </div>
+                          <div className="p-2.5 rounded-2xl bg-cream text-xs">
+                            <div className="flex justify-between"><b className="text-gray-500">🌙 Dinner</b>{groupData.members.length>0 && <span className="text-[10px] text-sage-700 font-semibold">{dHome}/{groupData.members.length} home</span>}</div>
+                            <div className="mt-0.5">{p.dinner.length?p.dinner.map(x=>x.name).join(', '):<span className="text-gray-400">Not planned</span>}</div>
+                          </div>
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           <button onClick={() => { setSelectedDay(day); setActiveTab('planner'); }} className="flex-1 bg-sage-500 text-white text-xs font-semibold py-2 rounded-xl">✏️ Edit</button>
@@ -1397,16 +1958,12 @@
                   })}
                 </div>
 
-                {/* Saved Weeks Archive */}
                 <section className="bg-white rounded-3xl p-5 shadow-sm border border-sage-100 space-y-3">
                   <h3 className="text-lg font-bold text-gray-800">🗂️ Saved Weeks History</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {savedWeeksList.map(w => (
                       <div key={w.weekKey} className={`p-4 rounded-2xl border-2 space-y-2 ${w.weekKey===selectedWeekKey?'bg-sage-50 border-sage-500':'bg-cream border-sage-100'}`}>
-                        <div className="flex justify-between items-center gap-2">
-                          <span className="font-bold text-sm">{w.label}</span>
-                          {w.isCurrent && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sage-500 text-white">Current</span>}
-                        </div>
+                        <div className="flex justify-between items-center gap-2"><span className="font-bold text-sm">{w.label}</span>{w.isCurrent && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sage-500 text-white">Current</span>}</div>
                         <div className="text-xs text-gray-600">{w.plannedDays}/7 days • {w.mealCount} dishes{w.avgCal?` • ~${w.avgCal} kcal, ${w.avgProt}g P/day`:''}</div>
                         <div className="flex gap-1.5 pt-1">
                           <button onClick={() => setSelectedWeekKey(w.weekKey)} className="flex-1 bg-white border border-sage-200 text-sage-700 text-xs font-semibold py-2 rounded-xl">Open Week</button>
@@ -1435,25 +1992,26 @@
                   <button type="submit" className="sm:col-span-4 bg-sage-500 text-white font-semibold py-3 rounded-2xl">➕ Add Family Profile</button>
                 </form>
 
-                {!groupData.members.length ? (
-                  <div className="bg-white rounded-3xl p-8 text-center text-gray-500 border border-dashed border-sage-200">No profiles yet. Add one above!</div>
-                ) : (
+                {!groupData.members.length ? <div className="bg-white rounded-3xl p-8 text-center text-gray-500 border border-dashed border-sage-200">No profiles yet. Add one above!</div> : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {groupData.members.map(m => {
-                      const l = calcTotals(dayPlan.lunch, m.id), dn = calcTotals(dayPlan.dinner, m.id);
-                      const tot = { calories:l.calories+dn.calories, protein:round1(l.protein+dn.protein), carbs:round1(l.carbs+dn.carbs), fat:round1(l.fat+dn.fat), fibre:round1(l.fibre+dn.fibre), sugar:round1(l.sugar+dn.sugar) };
+                      const s = getDaySummary(dayPlan, m.id, m.calorieGoal, m.proteinGoal);
                       const act = activeMember?.id === m.id;
                       return (
                         <div key={m.id} className={`bg-white rounded-3xl p-5 shadow-sm border-2 space-y-3 ${act?'border-sage-500':'border-sage-100'}`}>
                           <div className="flex justify-between items-center">
                             <div className="flex items-center gap-3">
                               <div className="w-10 h-10 rounded-2xl text-white font-bold flex items-center justify-center" style={{background:m.color||'#5F8D6B'}}>{m.name[0].toUpperCase()}</div>
-                              <div className="font-bold text-lg">{m.name}</div>
+                              <div>
+                                <div className="font-bold text-lg">{m.name}</div>
+                                <div className="text-[11px] text-gray-500">
+                                  L: {STATUS_OPTIONS.find(x=>x.id===s.lunch.status)?.icon} {STATUS_OPTIONS.find(x=>x.id===s.lunch.status)?.short} • D: {STATUS_OPTIONS.find(x=>x.id===s.dinner.status)?.icon} {STATUS_OPTIONS.find(x=>x.id===s.dinner.status)?.short}
+                                </div>
+                              </div>
                             </div>
                             <button onClick={() => setActiveMemberId(m.id)} className={`px-3 py-1.5 rounded-xl text-xs font-bold ${act?'bg-sage-500 text-white':'bg-cream text-sage-700 border border-sage-200'}`}>{act?'✓ Active':'Switch'}</button>
                           </div>
-                          <div className="text-[11px] font-semibold text-gray-500">{selectedDay}:</div>
-                          <MacroRow compact {...tot} />
+                          <MacroRow compact {...s.total} />
                           <div className="grid grid-cols-2 gap-3 pt-2 border-t border-gray-100">
                             <div><label className="text-[11px] text-gray-500 font-semibold">Calorie Goal</label><input type="number" value={m.calorieGoal} onChange={e=>commitUpdate(d=>{const x=d.members.find(z=>z.id===m.id);if(x)x.calorieGoal=Math.max(800,Number(e.target.value)||1800);return d;})} className="w-full mt-1 px-3 py-2 rounded-xl bg-cream border border-sage-200 text-sm font-semibold" /></div>
                             <div><label className="text-[11px] text-gray-500 font-semibold">Protein Goal (g)</label><input type="number" value={m.proteinGoal} onChange={e=>commitUpdate(d=>{const x=d.members.find(z=>z.id===m.id);if(x)x.proteinGoal=Math.max(20,Number(e.target.value)||65);return d;})} className="w-full mt-1 px-3 py-2 rounded-xl bg-cream border border-sage-200 text-sm font-semibold" /></div>
@@ -1468,11 +2026,11 @@
           </main>
 
           {/* Mobile Bottom Nav */}
-          <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-sage-200 px-1 py-2 flex justify-around shadow-lg">
+          <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-sage-200 px-1 py-2 grid grid-cols-7 shadow-lg">
             {NAV.map(n => (
               <button key={n.id} onClick={() => setActiveTab(n.id)}
-                className={`flex flex-col items-center px-2 py-1 rounded-xl text-[11px] font-semibold ${activeTab===n.id?'text-sage-700 bg-sage-50':'text-gray-500'}`}>
-                <span className="text-lg leading-none mb-0.5">{n.icon}</span>{n.label}
+                className={`flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold ${activeTab===n.id?'text-sage-700 bg-sage-50':'text-gray-500'}`}>
+                <span className="text-base leading-none mb-0.5">{n.icon}</span>{n.label}
               </button>
             ))}
           </nav>
